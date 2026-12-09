@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Work with ThankGOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var r=document.documentElement,p='light';try{p=localStorage.getItem('tg.theme')||'light'}catch(e){}r.dataset.themePref=p;r.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p})()</script>
+<link rel="canonical" href="https://thankgod.studio/contact.html">
+<meta name="description" content="Work with ThankGOD — beats, production and mixing. Get in touch with producer &amp; mix engineer David Taylor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+  :root{
+    --bone:#efece3;
+    --bone-2:#e5e0d2;
+    --ink:#16140f;
+    --ink-soft:#4a463d;
+    --gray:#8d8878;
+    --red:#ed1c24;
+    --line:rgba(22,20,15,.18);
+    --field-bg:#ffffff;
+    --field-line:rgba(22,20,15,.32);
+    --display:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+    --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bone);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--red);color:var(--bone)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.96;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(239,236,227,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand img{width:36px;height:auto}
+  .brand span{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.03em;padding-top:2px}
+  nav{display:flex;align-items:center;gap:clamp(8px,1.8vw,26px)}
+  nav a.lnk{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft);transition:color .2s}
+  nav a.lnk:hover{color:var(--ink)}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;background:var(--ink);color:var(--bone);padding:11px 22px;border-radius:4px;border:2px solid var(--ink);cursor:pointer;font-family:var(--body);transition:background .2s,color .2s,transform .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--bone)}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+  .page{padding-top:150px;padding-bottom:90px}  /* top/bottom only, so .wrap keeps its side padding on phones */
+  .page h1{font-size:clamp(3.2rem,9vw,7rem)}
+  .page h1 .p{color:var(--red)}
+  .lede{margin-top:18px;max-width:34rem;color:var(--ink-soft);font-size:1.1rem;font-weight:500}
+
+  /* the three things */
+  .trio{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tri{
+    background:var(--bone-2);border-top:4px solid var(--red);border-radius:0 0 6px 6px;
+    padding:26px 22px 24px;display:grid;gap:10px;align-content:start;
+    transition:transform .25s ease,background .25s,color .25s;
+  }
+  .tri:hover{transform:translateY(-4px);background:var(--ink);color:var(--bone)}
+  .tri b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.9;letter-spacing:.01em}
+  .tri span{color:var(--ink-soft);font-weight:500;font-size:.95rem}
+  .tri:hover span{color:rgba(239,236,227,.75)}
+
+  .grid{margin-top:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:start}
+
+  .details{border-top:3px solid var(--ink);padding-top:22px}
+  .details h2{font-size:1.5rem;margin-bottom:14px}
+  .details p{color:var(--ink-soft);font-weight:500;margin-bottom:20px;max-width:26rem}
+  .mail{display:inline-block;text-decoration:none;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:.01em;border-bottom:3px solid var(--red);padding-bottom:4px;transition:color .2s}
+  .mail:hover{color:var(--red)}
+  .socials{margin-top:40px;border-top:3px solid var(--ink)}
+  .socials a{
+    display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);
+    text-decoration:none;font-weight:600;transition:color .2s;
+  }
+  .socials a:hover{color:var(--red)}
+  .socials svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .socials a i{margin-left:auto;font-style:normal;color:var(--red);font-weight:700}
+
+  form{border-top:3px solid var(--ink);padding-top:22px}
+  form h2{font-size:1.5rem;margin-bottom:6px}
+  form .hint{color:var(--gray);font-size:.9rem;font-weight:500;margin-bottom:22px}
+  .field{display:grid;gap:8px;margin-bottom:18px}
+  .field label{font-weight:700;font-size:.9rem}
+  .field input,.field select,.field textarea{
+    font-family:var(--body);font-size:1rem;color:var(--ink);background:var(--field-bg);
+    border:1px solid var(--field-line);border-radius:4px;padding:12px 14px;width:100%;
+    transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none}
+  .field textarea{min-height:150px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .send-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+  .send-row .note{font-size:.85rem;color:var(--gray);font-weight:500;max-width:22rem}
+  .ok{display:none;margin-top:18px;padding:14px 16px;border:1px solid var(--field-line);border-radius:4px;font-weight:600}
+  .ok.show{display:block}
+
+  footer{background:var(--ink);color:var(--bone)}
+  /* ---------------- dark theme: the same design with the paper and the ink swapped ----------------
+     The switcher in the top bar sets html[data-theme]. Light is the default; "System" follows the visitor's device. */
+  :root[data-theme="dark"]{
+    --bone: #16140f; --bone-2: #221f18; --ink: #efece3; --ink-soft: #cfc9ba; --gray: #8f8a7b; --line: rgba(239,236,227,.2);
+    --field-bg: #221f18; --field-line: rgba(239,236,227,.3);
+    color-scheme:dark;
+  }
+  [data-theme="dark"] header{background:rgba(22,20,15,.88)}
+  [data-theme="dark"] footer{background:var(--bone-2);color:var(--ink);border-top:1px solid var(--line)}
+  .only-dark{display:none}
+  [data-theme="dark"] .only-dark{display:block}
+  [data-theme="dark"] .only-light{display:none}
+  /* the switcher */
+  .theme{position:relative;flex:none}
+  .theme-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:none;border:2px solid var(--ink);color:var(--ink);cursor:pointer;padding:0;transition:background .2s,color .2s}
+  .theme-btn:hover,.theme-btn[aria-expanded="true"]{background:var(--ink);color:var(--bone)}
+  .theme-btn:focus-visible,.theme-menu button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .theme-btn svg{display:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [data-theme-pref="light"] .i-light,[data-theme-pref="dark"] .i-dark,[data-theme-pref="system"] .i-system{display:block}
+  .theme-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:158px;padding:6px;display:grid;gap:2px;background:var(--bone);border:2px solid var(--ink);border-radius:6px}
+  .theme-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;font-family:var(--body);font-weight:600;font-size:.95rem;color:var(--ink);background:none;border:0;border-radius:3px;padding:9px 12px;cursor:pointer;text-align:left}
+  .theme-menu button:hover{background:var(--bone-2)}
+  .theme-menu button[aria-checked="true"]::after{content:"";flex:none;width:9px;height:9px;background:var(--red)}
+  @media (max-width:640px){ nav{gap:10px} nav .btn{padding:10px 15px} }
+  @media (max-width:380px){ .brand span{display:none} }      /* the narrowest phones: the emblem alone, so the bar never overflows */
+  [hidden]{display:none !important}
+  .foot{padding:44px 0 48px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .foot img.wm{width:156px;height:auto}
+  .foot .fine{font-size:.85rem;color:rgba(239,236,227,.55);font-weight:500;line-height:1.7}
+
+  @media (max-width:860px){
+    .trio{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    nav a.lnk{display:none}
+    .hd{height:64px}
+    .page{padding-top:120px}
+  }
+</style>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="ThankGOD — home">
+      <img class="only-light" src="assets/emblem-black.png" alt="ThankGOD emblem">
+      <img class="only-dark" src="assets/emblem-white.png" alt="ThankGOD emblem">
+      <span>THANK GOD</span>
+    </a>
+    <nav aria-label="Site">
+      <a class="lnk" href="index.html#beats">Beats</a>
+      <a class="lnk" href="index.html#mixes">Mixes</a>
+      <a class="lnk" href="index.html#about">About</a>
+      <a class="btn ghost" href="index.html">← Back</a>
+      <div class="theme">
+        <button class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme">
+          <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+          <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+          <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+        </button>
+        <div class="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button type="button" role="menuitemradio" data-set="light" aria-checked="false">Light</button>
+          <button type="button" role="menuitemradio" data-set="dark" aria-checked="false">Dark</button>
+          <button type="button" role="menuitemradio" data-set="system" aria-checked="false">System</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Work with me<span class="p">.</span></h1>
+  <p class="lede">Tell me what you're making. Send a reference, a rough, or just the idea — and I'll get back to you.</p>
+
+  <div class="trio">
+    <div class="tri"><b>Beats</b><span>Custom or ready-made packs, built to your reference.</span></div>
+    <div class="tri"><b>Production</b><span>From the first idea to a master-ready record.</span></div>
+    <div class="tri"><b>Mixing</b><span>Stems in, a finished record out — feel first.</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="details">
+      <h2>Reach out directly</h2>
+      <p>The fastest way is email.</p>
+      <a class="mail" id="mailLink" href="mailto:hello@thankgod.studio">hello@thankgod.studio</a>
+
+      <div class="socials">
+        <a href="#" data-ph data-social="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram <i>↗</i></a>
+        <a href="#" data-ph data-social="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9 L15 12 L10 15 Z" fill="currentColor" stroke="none"/></svg>YouTube <i>↗</i></a>
+        <a href="#" data-ph data-social="spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.4c3.6-1.1 7.2-.7 10.2 1.2M7.6 12.4c3-.9 6-.5 8.5 1M8.3 15.2c2.3-.7 4.5-.4 6.4.8"/></svg>Spotify <i>↗</i></a>
+        <a href="#" data-ph data-social="soundcloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v2M6.5 13v4M9 11v6M11.5 12v5"/><path d="M13.5 10.6a3.6 3.6 0 0 1 6.9 1.1H21a2.6 2.6 0 0 1 0 5.3h-7.5v-6.4z"/></svg>SoundCloud <i>↗</i></a>
+      </div>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <h2>Or send a note</h2>
+      <p class="hint">This opens a ready-to-send email in your mail app.</p>
+      <div class="two">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field">
+        <label for="need">I'm looking for</label>
+        <select id="need" name="need">
+          <option>Beats</option>
+          <option>Production</option>
+          <option>Mixing</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">Tell me about the project</label><textarea id="msg" name="msg" placeholder="Genre, references, timeline — whatever helps."></textarea></div>
+      <div class="send-row">
+        <button class="btn red" type="submit">Send</button>
+        <span class="note">No spam, no newsletter — just a reply from David.</span>
+      </div>
+      <div class="ok" id="okMsg">Your mail app should have opened with the message ready to send. If it didn't, email <span id="mailText">hello@thankgod.studio</span> directly.</div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img class="wm" src="assets/wordmark-cream.png" alt="THANK GOD">
+    <p class="fine">ThankGOD — David Taylor · Producer &amp; Mix Engineer</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- theme: Light, Dark or System (System follows the device). The choice is remembered on this device. ----------
+  (function(){
+    const KEY = 'tg.theme', root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const box = document.querySelector('.theme'), btn = box && box.querySelector('.theme-btn'), menu = box && box.querySelector('.theme-menu');
+    const saved = () => { try{ return localStorage.getItem(KEY) || 'light'; }catch(e){ return 'light'; } };
+    function apply(pref, keep){
+      if(!['light', 'dark', 'system'].includes(pref)) pref = 'light';
+      if(keep){ try{ localStorage.setItem(KEY, pref); }catch(e){} }
+      root.dataset.themePref = pref; root.dataset.theme = pref === 'dark' || (pref === 'system' && mq.matches) ? 'dark' : 'light';
+      if(menu) menu.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.set === pref)));
+      if(btn) btn.setAttribute('aria-label', 'Colour theme: ' + pref);
+      dispatchEvent(new Event('tg-theme')); dispatchEvent(new Event('resize'));       // anything drawn on a canvas picks up the new colours
+    }
+    if(box){
+      const open = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+      btn.addEventListener('click', () => open(menu.hidden));
+      menu.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if(!b) return; apply(b.dataset.set, true); open(false); btn.focus(); });
+      document.addEventListener('click', e => { if(!box.contains(e.target)) open(false); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden){ open(false); btn.focus(); } });
+    }
+    mq.addEventListener('change', () => { if(saved() === 'system') apply('system'); });
+    apply(saved());
+  })();
+
+  // Contact details come from content/site.json (David edits them in the Studio). The values in the page are the fallback.
+  let EMAIL = 'hello@thankgod.studio';
+  (async () => {
+    try{
+      const r = await fetch('content/site.json?v=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}); if(!r.ok) return;
+      const d = (await r.json()).details || {};
+      if(d.email){ EMAIL = d.email; const m = document.getElementById('mailLink'); m.href = 'mailto:' + EMAIL; m.textContent = EMAIL; document.getElementById('mailText').textContent = EMAIL; }
+      const links = [...document.querySelectorAll('[data-social]')];
+      if(links.some(a => d[a.dataset.social])) links.forEach(a => {            // once any link is set, show the real ones and hide the rest
+        const url = d[a.dataset.social];
+        if(url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('data-ph'); } else a.hidden = true;
+      });
+    }catch(e){}
+  })();
+  document.getElementById('contactForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const subject = encodeURIComponent(`ThankGOD — ${v('need')} (${v('name') || 'new inquiry'})`);
+    const body = encodeURIComponent(`Name: ${v('name')}\nEmail: ${v('email')}\nLooking for: ${v('need')}\n\n${v('msg')}`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    document.getElementById('okMsg').classList.add('show');
+  });
+  document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{ if(a.hasAttribute('data-ph')) e.preventDefault(); }));
+</script>

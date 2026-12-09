@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>ThankGOD · Producer &amp; Mix Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var r=document.documentElement,p='light';try{p=localStorage.getItem('tg.theme')||'light'}catch(e){}r.dataset.themePref=p;r.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p})()</script>
+<link rel="canonical" href="https://thankgod.studio/">
+<meta name="description" content="ThankGOD is producer &amp; mix engineer David Taylor — soulful, timeless music brought into modern Hip-Hop and R&amp;B.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+  /* ============ THANKGOD — Modern v3 (committed single-theme: bone, ink, red) ============ */
+  /* Display font history: v1 used "Bricolage Grotesque" (12..96 opsz, 400..800) — swap --display back if we return to it. */
+  :root{
+    --bone:#efece3;
+    --bone-2:#e5e0d2;
+    --ink:#16140f;
+    --ink-soft:#4a463d;
+    --gray:#8d8878;
+    --red:#ed1c24;
+    --line:rgba(22,20,15,.18);
+    --display:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+    --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ---------------- dark theme: the same design with the paper and the ink swapped ----------------
+     The switcher in the top bar sets html[data-theme]. Light is the default; "System" follows the visitor's device. */
+  :root[data-theme="dark"]{
+    --bone: #16140f; --bone-2: #221f18; --ink: #efece3; --ink-soft: #cfc9ba; --gray: #8f8a7b; --line: rgba(239,236,227,.2);
+    color-scheme:dark;
+  }
+  [data-theme="dark"] header{background:rgba(22,20,15,.88)}
+  [data-theme="dark"] footer{background:var(--bone-2);color:var(--ink);border-top:1px solid var(--line)}
+  .only-dark{display:none}
+  [data-theme="dark"] .only-dark{display:block}
+  [data-theme="dark"] .only-light{display:none}
+  /* the switcher */
+  .theme{position:relative;flex:none}
+  .theme-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:none;border:2px solid var(--ink);color:var(--ink);cursor:pointer;padding:0;transition:background .2s,color .2s}
+  .theme-btn:hover,.theme-btn[aria-expanded="true"]{background:var(--ink);color:var(--bone)}
+  .theme-btn:focus-visible,.theme-menu button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .theme-btn svg{display:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [data-theme-pref="light"] .i-light,[data-theme-pref="dark"] .i-dark,[data-theme-pref="system"] .i-system{display:block}
+  .theme-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:158px;padding:6px;display:grid;gap:2px;background:var(--bone);border:2px solid var(--ink);border-radius:6px}
+  .theme-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;font-family:var(--body);font-weight:600;font-size:.95rem;color:var(--ink);background:none;border:0;border-radius:3px;padding:9px 12px;cursor:pointer;text-align:left}
+  .theme-menu button:hover{background:var(--bone-2)}
+  .theme-menu button[aria-checked="true"]::after{content:"";flex:none;width:9px;height:9px;background:var(--red)}
+  @media (max-width:640px){ nav{gap:10px} nav .btn{padding:10px 15px} }
+  @media (max-width:380px){ .brand span{display:none} }      /* the narrowest phones: the emblem alone, so the bar never overflows */
+
+  ::selection{background:var(--red);color:var(--bone)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.96;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+
+  /* ---------------- top bar ---------------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(239,236,227,.9);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand img{width:36px;height:auto}
+  .brand span{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.03em;padding-top:2px}
+  nav{display:flex;align-items:center;gap:clamp(8px,1.8vw,26px)}
+  nav a.lnk{
+    text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft);
+    transition:color .2s;
+  }
+  nav a.lnk:hover{color:var(--ink)}
+  nav a.lnk:focus-visible,.btn:focus-visible,.playb:focus-visible,.cta:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;
+    background:var(--ink);color:var(--bone);
+    padding:11px 22px;border-radius:4px;border:2px solid var(--ink);
+    transition:background .2s,color .2s,transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.big{font-size:1.1rem;padding:16px 34px}
+
+  /* ---------------- hero (top-aligned, vinyl fills the lower half) ---------------- */
+  .hero{
+    --hero-top:clamp(128px,17vh,172px);
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+    padding:var(--hero-top) 0 calc(min(31vw,350px) + 52px);
+  }
+  .hero-stage{position:relative}
+  .redblock{
+    position:absolute;z-index:0;background:var(--red);
+    right:clamp(-30px,-1vw,10px);
+    top:calc(-1 * var(--hero-top));
+    width:clamp(200px,30vw,430px);
+    height:calc(clamp(200px,40vh,440px) + var(--hero-top));
+    animation:blockIn 1s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes blockIn{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+  .hero-wm{position:relative;z-index:1;margin:0;line-height:0}
+  .hero-wm img{
+    width:clamp(300px,56vw,820px);height:auto;
+    animation:wmIn 1.1s .15s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes wmIn{from{clip-path:inset(0 0 100% 0);transform:translateY(26px)}to{clip-path:inset(0 0 0% 0);transform:none}}
+  .hero-sub{
+    margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 40px;
+    width:clamp(300px,56vw,820px);
+    animation:fadeUp .8s .55s both;position:relative;z-index:1;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-sub .role{
+    font-family:var(--display);font-weight:600;text-transform:uppercase;
+    font-size:clamp(1.6rem,3.6vw,2.7rem);letter-spacing:.06em;line-height:1;color:var(--ink);
+  }
+  .hero-sub .role i{font-style:normal;color:var(--red);padding:0 .1em}
+
+  .vinyl{
+    position:absolute;left:50%;bottom:0;z-index:2;
+    width:min(62vw,700px);aspect-ratio:1;
+    transform:translate(-50%,50%);
+    cursor:pointer;
+  }
+  .vinyl svg{width:100%;height:100%;display:block;animation:fadeInO .9s .7s both}
+  #vinylRot{transform-box:view-box;transform-origin:200px 200px;will-change:transform}
+  @keyframes fadeInO{from{opacity:0}to{opacity:1}}
+  .hero-corner{
+    position:absolute;bottom:24px;z-index:1;
+    font-weight:600;font-size:.92rem;color:var(--ink-soft);
+    animation:fadeUp .8s .8s both;
+  }
+  .hero-corner.l{left:clamp(20px,4vw,48px)}
+  .hero-corner.r{right:clamp(20px,4vw,48px);display:flex;align-items:center;gap:12px}
+  .hero-corner.r i{
+    display:block;width:54px;height:2px;background:var(--ink);
+    transform-origin:left;animation:linePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes linePulse{0%,100%{transform:scaleX(.35)}50%{transform:scaleX(1)}}
+
+  /* ---------------- art wall (replaces the text ticker) ---------------- */
+  [data-theme="dark"] .artwall{background:#0d0c08}
+  .artwall{background:var(--ink);padding:22px 0;overflow:hidden;position:relative;z-index:3}
+  .artwall-track{display:flex;width:max-content;animation:drift 52s linear infinite}
+  .artwall:hover .artwall-track{animation-play-state:paused}
+  .artwall .set{display:flex;gap:14px;padding-right:14px}
+  .tile{
+    width:clamp(180px,21vw,280px);aspect-ratio:1;flex:none;
+    overflow:hidden;border-radius:4px;position:relative;background:#232219;
+  }
+  .tile img{width:100%;height:100%;object-fit:cover}
+  @keyframes drift{to{transform:translateX(-50%)}}
+
+  /* ---------------- section furniture ---------------- */
+  .sec{padding-top:clamp(60px,8.5vh,96px);padding-bottom:clamp(60px,8.5vh,96px)}  /* top/bottom only: the shorthand used to wipe .wrap's side padding on phones */
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2.8rem,6vw,4.6rem)}
+  .sec-head .note{font-weight:600;color:var(--gray);font-size:.95rem}
+
+  /* ---------------- beats & mixes: vertical reveal rows ---------------- */
+  .works.alt{background:var(--bone-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rows{margin-top:30px;border-bottom:2px solid var(--ink)}
+  .row{
+    display:grid;grid-template-columns:minmax(200px,.9fr) 1.5fr auto;gap:24px;align-items:center;
+    padding:24px 0;border-top:2px solid var(--ink);
+    opacity:0;transform:translateY(30px);
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .row.in{opacity:1;transform:none}
+  .row .idx{display:flex;align-items:baseline;gap:14px;font-family:var(--display);text-transform:uppercase;line-height:.9}
+  .row .n{font-weight:800;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:.01em;transition:color .25s}
+  .row .g{font-weight:700;font-size:clamp(1rem,1.9vw,1.4rem);color:var(--red);letter-spacing:.07em}
+  .row h3{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:.95;transition:color .25s}
+  .row .by{margin-top:6px;color:var(--gray);font-weight:500;font-size:.95rem}
+  .row:hover h3{color:var(--red)}
+  .row .act{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .playb{
+    width:54px;height:54px;border-radius:50%;background:var(--red);border:2px solid var(--red);color:#efece3;
+    cursor:pointer;display:grid;place-items:center;transition:transform .2s ease,background .2s,border-color .2s;
+  }
+  .row.playing .playb{color:var(--bone)}
+  .playb{position:relative}
+  .row.loading .playb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid transparent;border-top-color:var(--red);border-right-color:var(--red);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .playb:hover{transform:scale(1.08)}
+  .playb svg{width:17px;height:17px;display:block}
+  .playb .pausei{display:none}
+  .row.playing .n{color:var(--red)}
+  .row.playing .playb{background:var(--ink);border-color:var(--ink)}
+  .row.playing .playb .playi{display:none}
+  .row.playing .playb .pausei{display:block}
+  .cta{
+    font-weight:700;font-size:.88rem;color:var(--ink);text-decoration:none;white-space:nowrap;
+    border-bottom:2px solid var(--red);padding-bottom:2px;transition:color .2s;
+  }
+  .cta:hover{color:var(--red)}
+  .works-note{margin-top:16px;font-size:.88rem;font-weight:500;color:var(--gray)}
+  [hidden]{display:none !important}
+  /* rows: cover art, genre links, and "See all" for a long list */
+  .ttl{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);min-width:0}
+  .ttl .tx{min-width:0}
+  @media (min-width:861px){ .row.mix .act{min-width:214px} }   /* rows with and without the Before / After switch keep their titles in line */
+  .cov{position:relative;flex:none;width:clamp(64px,6.4vw,88px);aspect-ratio:1;border-radius:3px;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  .cov img{width:100%;height:100%;object-fit:cover;display:block}
+  .cov.blank{border:1px solid var(--line)}
+  .cov.blank::after{content:"";position:absolute;inset:31%;border-radius:50%;border:2px solid var(--ink);opacity:.2}
+  .filt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:26px}
+  .filt button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:1.08rem;line-height:1;color:var(--gray);
+    background:none;border:0;border-bottom:3px solid transparent;padding:7px 0 5px;cursor:pointer;transition:color .2s,border-color .2s}
+  .filt button:hover{color:var(--ink)}
+  .filt button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
+  .filt button:focus-visible,.more:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .filt + .rows{margin-top:14px}
+  .more{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;width:100%;padding:20px 0;background:none;border:0;border-bottom:2px solid var(--ink);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+  .more-n{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(1rem,1.9vw,1.4rem);color:var(--red);line-height:1}
+  .more-n:empty{display:none}
+  .more-t{font-weight:700;font-size:1.02rem;transition:color .2s}
+  .more:hover .more-t{color:var(--red)}
+  .more-i{margin-left:auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .35s ease,background .2s,color .2s}
+  .more-i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .more:hover .more-i{background:var(--ink);color:var(--bone)}
+  .more[aria-expanded="true"] .more-i{transform:rotate(180deg)}
+  .preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;
+    padding:10px 16px;background:var(--red);color:#fff;font-weight:600;font-size:.95rem}
+  .preview-bar a{color:#fff;font-weight:700}
+
+  /* ---------------- mixes: before / after player ---------------- */
+  .ab-ctl{display:flex;align-items:center;gap:12px}
+  .ab{display:inline-flex;align-items:center;gap:2px;padding:3px;border:2px solid var(--ink);border-radius:999px}
+  .ab button{
+    font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;line-height:1;
+    color:var(--ink);background:none;border:0;border-radius:999px;padding:8px 12px 7px;cursor:pointer;transition:background .2s,color .2s;
+  }
+  .ab button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  .ab button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+  .ab button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .ab-strip{grid-column:1/-1;display:none;padding-top:2px}
+  .row.ab-on .ab-strip{display:block;animation:fadeInO .4s both}
+  .ab-wave{display:block;width:100%;height:54px;cursor:pointer;touch-action:none}
+  .ab-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:10px;font-weight:600;font-size:.88rem;color:var(--gray)}
+  .ab-meta b{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem;color:var(--ink);margin-right:9px}
+  .ab-time{font-variant-numeric:tabular-nums}
+
+  /* ---------------- moodboard: a parallax collage around a pinned quote ---------------- */
+  .mood{position:relative;height:calc(clamp(1500px,235vh,2300px) * var(--mood-scale,1));overflow:clip;background:var(--bone);border-top:1px solid var(--line)}
+  .mood-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;z-index:2;pointer-events:none;padding:0 clamp(20px,4vw,48px)}
+  .mood-quote{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;text-align:center;color:var(--ink);
+    font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:.92;letter-spacing:.005em;max-width:12ch;text-wrap:balance;
+  }
+  .mood-quote .p{color:var(--red);font-style:normal}
+  .mood figure{position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);z-index:1}
+  .mood figure.f{z-index:3}
+  .mood figure img{display:block;width:100%;height:auto;border-radius:4px;filter:saturate(.92) contrast(1.04)}
+  .mood figure.f img{box-shadow:0 22px 48px rgba(22,20,15,.22)}
+  .mood figure.b img{opacity:.72}
+  .mood figure.duo{border-radius:4px;overflow:hidden}
+  .mood figure.duo img{filter:grayscale(1) contrast(1.28) brightness(1.04)}
+  .mood figure.duo::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.8;pointer-events:none}
+
+  /* ---------------- about ---------------- */
+  .about{background:var(--bone-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .statement{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2.8rem,7vw,5.6rem);line-height:.94;letter-spacing:.005em;text-wrap:balance;
+    max-width:18ch;
+  }
+  .statement .p{color:var(--red)}
+  .banner{position:relative;overflow:hidden;isolation:isolate;background:#16140f;min-height:clamp(360px,62vh,620px);display:flex;align-items:flex-end}
+  .banner-img{position:absolute;left:0;right:0;top:-20%;bottom:-20%;z-index:-1}
+  .banner-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.22) brightness(.92);animation:bannerDrift 28s ease-in-out infinite alternate}
+  .banner-img::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.8}
+  .banner::after{content:"";position:absolute;inset:0;z-index:-1;box-shadow:inset 0 -200px 160px -80px rgba(10,9,7,.5)}
+  @keyframes bannerDrift{from{transform:scale(1.04)}to{transform:scale(1.12) translate3d(-1.4%,-1%,0)}}
+  .banner-inner{width:100%;padding-top:clamp(70px,10vh,110px);padding-bottom:clamp(48px,7vh,84px)}
+  .banner .statement{color:#f5f1e6}
+  .bio-cols{margin-top:0;columns:2;column-gap:clamp(30px,4vw,64px)}
+  .bio-cols p{margin-bottom:1.1em;color:var(--ink-soft);font-size:clamp(1.1rem,1.3vw,1.22rem);line-height:1.6;break-inside:avoid}
+  .bio-cols p strong{color:var(--ink);font-weight:700}
+  .about .tg{color:var(--red);font-weight:700;font-style:normal}
+  .mentors{
+    margin-top:44px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:start;
+  }
+  .mentors .m-label{
+    font-weight:600;font-size:.88rem;color:var(--gray);line-height:1.35;
+    max-width:120px;padding:22px 26px 22px 0;
+  }
+  .mentors .m{padding:22px 18px;border-left:1px solid var(--line)}
+  .mentors .m b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:.01em;line-height:1}
+  .mentors .m span{display:block;margin-top:10px;font-weight:500;font-size:.94rem;color:var(--ink-soft);line-height:1.5}
+  /* ---------------- work with me ---------------- */
+  .cta-sec{text-align:center}
+  .cta-sec h2{font-size:clamp(2.4rem,6vw,5rem);letter-spacing:.005em;max-width:18ch;margin:0 auto}
+  .cta-sec h2 .p{color:var(--red)}
+  .cta-sec p{margin:16px auto 0;max-width:30rem;color:var(--ink-soft);font-weight:500;font-size:1.05rem}
+  .cta-sec .btn{margin-top:32px}
+
+  footer{background:var(--ink);color:var(--bone)}
+  .foot{
+    padding:44px 0 48px;
+    display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
+  }
+  .foot img.wm{width:156px;height:auto}
+  .foot .fine{font-size:.85rem;color:rgba(239,236,227,.55);font-weight:500;line-height:1.7}
+
+  /* ---------------- reveals ---------------- */
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+
+  /*LAB*/
+  /* ================= HERO LAB (review only; build.py strips everything between LAB markers from the live pages) =================
+     body[data-hero] picks the option: record (current) | film (projector) | frame | seq | still | print | pfilm (print + projector).
+     Both themes run this same code; the dark build only swaps the tokens on .hero. */
+  body[data-hero]:not([data-hero="record"]) .vinyl{display:none}
+  .fx,.frame,.seq,.lab{display:none}
+  .hero{
+    --gate-op:.42;--gate-blend:multiply;--still-filter:grayscale(1) contrast(1.12) brightness(1.02);
+    --gate-mask:linear-gradient(to bottom,#000 55%,rgba(0,0,0,.28) 100%);
+    --grain-op:.2;--grain-blend:multiply;--seq-w:clamp(300px,56vw,820px);
+    --vig:inset 0 0 170px rgba(22,20,15,.36),inset 0 0 44px rgba(22,20,15,.18);
+    /* projector on the light site: a warm sepia lamp (David: no red/pink tint, match the beige page), the wordmark swapped for a printed version (the real logo masked
+       through generated ink textures, see the Type pill), a hand-printed edge, a whisper of colour misregistration, a stronger lamp */
+    --tint:#8a5a2b;--tint-op:.22;--lift:#3a0b0d;--lift-op:0;--stage-filter:url(#print);--dim-gain:1.5;
+    --wm-print:on;--print-edge:url(#print-edge);--grain-in-op:.1;--fringe:url(#print-edge) drop-shadow(1.3px 0 0 rgba(237,28,36,.4)) drop-shadow(-1px 0 0 rgba(0,150,160,.22));
+  }
+
+  /* film layers shared by Projector and Film frame. Dust, hairs, scratches, cue marks,
+     lamp flicker and gate weave are driven frame by frame (24 fps) by the script below. */
+  .fxg{position:absolute;inset:0;pointer-events:none}
+  .fx-grain{inset:-140px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch' seed='11'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.8' intercept='-.9'/%3E%3CfeFuncG type='linear' slope='2.8' intercept='-.9'/%3E%3CfeFuncB type='linear' slope='2.8' intercept='-.9'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:240px 240px;mix-blend-mode:var(--grain-blend);opacity:var(--grain-op);animation:grainJump .34s steps(1) infinite}
+  @keyframes grainJump{0%{translate:0 0}12.5%{translate:-63px 37px}25%{translate:91px -58px}37.5%{translate:-112px -21px}50%{translate:28px 104px}62.5%{translate:-17px -96px}75%{translate:77px 44px}87.5%{translate:-86px 71px}}
+  .fx-dim{background:#000;opacity:0}
+  .fx-flash{background:#fff;opacity:0}
+  .fx-vig{box-shadow:var(--vig)}
+  .fx-tint{background:var(--tint);mix-blend-mode:multiply;opacity:var(--tint-op,0)}
+  .fx-lift{background:var(--lift);mix-blend-mode:screen;opacity:var(--lift-op,0)}
+  .fx-grain-in{mix-blend-mode:screen;opacity:var(--grain-in-op,0)}
+  canvas.fx-canvas{display:block;width:100%;height:100%}
+
+  /* --- PROJECTOR: the whole hero, type included, runs through an old projector --- */
+  body[data-hero="film"] .fx{display:block;position:absolute;inset:0;pointer-events:none}
+  .fx > .fxg{z-index:2}
+  body[data-hero="film"] .hero-stage,body[data-hero="film"] .hero-corner{translate:var(--wx,0px) var(--wy,0px)}
+  body[data-hero="film"] .hero{padding-bottom:clamp(110px,14vh,170px)}
+  body[data-hero="film"] .hero-stage{filter:var(--stage-filter,none)}
+  body[data-hero="film"] .hero-wm img,body[data-hero="film"] .hero-sub .role{filter:var(--fringe,none)}
+
+  /* --- FILM FRAME: the room, cut like 8mm footage, projected edge to edge behind the name --- */
+  body[data-hero="frame"] .frame{display:block}
+  body[data-hero="frame"] .hero{padding-bottom:clamp(100px,13vh,150px)}
+  body[data-hero="frame"] .redblock{mix-blend-mode:multiply}
+  .frame{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .gate{position:absolute;inset:0;overflow:hidden;background:var(--bone);opacity:var(--gate-op);mix-blend-mode:var(--gate-blend);-webkit-mask-image:var(--gate-mask);mask-image:var(--gate-mask);animation:gateIn 1s .45s both}
+  @keyframes gateIn{from{opacity:0}}
+  .reel{position:absolute;inset:-14px}
+  .reel .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:var(--still-filter)}
+  .reel .still.on{opacity:1}
+  .gate.cut .reel{opacity:0}
+
+  /* --- SEQUENCER: a boom-bap pattern running on a 16-step drum machine, locked under the name --- */
+  body[data-hero="seq"] .seq{display:block}
+  body[data-hero="seq"] .hero{padding-bottom:clamp(90px,12vh,150px)}
+  .seq{
+    position:relative;z-index:1;width:var(--seq-w);margin-top:clamp(30px,5vh,54px);animation:fadeInO .9s .5s both;
+    --pad:color-mix(in srgb,var(--ink) 8%,transparent);--pad-cur:color-mix(in srgb,var(--ink) 17%,transparent);
+  }
+  .seq-grid{display:grid;grid-template-columns:max-content 1fr;column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(5px,.8vh,7px);align-items:center}
+  .seq-lbl{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;line-height:1;color:var(--gray);text-align:left}
+  .seq-row,.seq-leds{display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(7px,1.1vw,14px)}
+  .seq-grp{display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(3px,.4vw,5px)}
+  .seq-row i{position:relative;display:block;aspect-ratio:1.55;border-radius:3px;background:var(--pad);transition:background-color .15s}
+  .seq-row i b{position:absolute;inset:0;border-radius:inherit;background:var(--ink);opacity:0;transition:opacity .34s ease,background-color .34s ease}
+  .seq-row i.on b{opacity:var(--v,.7)}
+  .seq-row i.cur{background:var(--pad-cur)}
+  .seq-row i.hit b{opacity:1;transition:none}
+  .seq-row.acc i.hit b{background:var(--red)}
+  .seq-leds i{display:block;height:4px;border-radius:1px;background:var(--pad)}
+  .seq-leds i.cur{background:var(--red)}
+
+  /* --- STILL: nothing but the type --- */
+  body[data-hero="still"] .hero{padding-bottom:clamp(90px,12vh,150px)}
+
+  /* --- STILL PRINT: the still hero, with the type and the red block printed in the same ink (no projector, nothing moving).
+         --ink-mask is the ink tile for the chosen Type (assets/ink-*.png, made with tools/ink-mask.html). --- */
+  body[data-hero="print"] .hero{padding-bottom:clamp(90px,12vh,150px)}
+  body:is([data-hero="print"],[data-hero="pfilm"]) .hero-wm img,body:is([data-hero="print"],[data-hero="pfilm"]) .redblock{filter:var(--print-edge,none)}
+  body:is([data-hero="print"],[data-hero="pfilm"]) .redblock,body:is([data-hero="print"],[data-hero="pfilm"]) .hero-sub .role,body:is([data-hero="print"],[data-hero="pfilm"]) .hero-sub .btn{
+    -webkit-mask-image:var(--ink-mask,none);mask-image:var(--ink-mask,none);-webkit-mask-repeat:repeat;mask-repeat:repeat;
+    -webkit-mask-size:calc(clamp(300px,56vw,820px) * .5655) auto;mask-size:calc(clamp(300px,56vw,820px) * .5655) auto;  /* the wordmark's grain scale */
+  }
+  body:is([data-hero="print"],[data-hero="pfilm"]) .redblock{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center}
+  body:is([data-hero="print"],[data-hero="pfilm"]) .hero-sub .role{-webkit-mask-position:40px 120px;mask-position:40px 120px}
+  body:is([data-hero="print"],[data-hero="pfilm"]) .hero-sub .btn{-webkit-mask-position:-180px -300px;mask-position:-180px -300px}
+
+  /* --- PRINT + PROJECTOR (David's last option): the Still print hero run through the projector. Everything the lamp adds
+         either darkens the picture or moves it. Nothing is laid over the ink itself: no soft-print filter, no colour fringe,
+         no grain inside the black, a much weaker flash, and a light tint. So the type stays as black as on the still. --- */
+  body[data-hero="pfilm"] .fx{display:block;position:absolute;inset:0;pointer-events:none}
+  body[data-hero="pfilm"] .hero-stage,body[data-hero="pfilm"] .hero-corner{translate:var(--wx,0px) var(--wy,0px)}
+  body[data-hero="pfilm"] .hero{padding-bottom:clamp(110px,14vh,170px);--grain-in-op:0;--lift-op:0}
+
+  /* dark theme: the lamp cannot darken a dark page, so the grain is laid on as light, and the black wordmark files are turned cream */
+  [data-theme="dark"] .hero{--grain-blend:screen;--gate-blend:normal;--still-filter:grayscale(1) contrast(1.25) brightness(.72)}
+  html[data-theme="dark"] body[data-hero] .hero-wm img{filter:var(--print-edge,none) invert(1) sepia(.6) brightness(.94)}
+
+  /* --- the switcher (review tool) --- */
+  body.hero-locked .lab{display:none !important}
+  .lab{display:flex;width:max-content;max-width:calc(100vw - 20px);position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:100;align-items:center;gap:4px;padding:6px 8px 6px 16px;border-radius:999px;background:#16140f;color:#efece3;border:1px solid rgba(239,236,227,.18);box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:var(--body)}
+  .lab-tag{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#ed1c24;margin-right:6px}
+  .lab button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:#efece3;background:none;border:0;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .lab button{white-space:nowrap}
+  .lab button:hover{background:rgba(239,236,227,.12)}
+  .lab button[aria-pressed="true"]{background:#ed1c24;color:#fff}
+  .lab-alt{font-weight:600;font-size:.84rem;color:#efece3;opacity:.85;text-decoration:none;white-space:nowrap;padding:0 10px 0 12px;margin-left:6px;border-left:1px solid rgba(239,236,227,.22)}
+  .lab-alt:hover{opacity:1;text-decoration:underline}
+  .lab-type{display:none;bottom:76px;padding:4px 6px 4px 14px;gap:2px}
+  .lab-type.on{display:flex}
+  .lab-type button{font-size:.84rem;padding:7px 11px}
+  .lab-tint{display:none;align-items:center;gap:2px;margin-left:8px;padding-left:12px;border-left:1px solid rgba(239,236,227,.22)}
+  .lab-tint.on{display:flex}
+  @media (max-width:760px){
+    .lab{flex-wrap:wrap;justify-content:center;border-radius:18px;max-width:calc(100vw - 20px);padding:8px 10px}
+    .lab-type{bottom:calc(26px + var(--lab-h,180px));padding:6px 8px}
+    .lab button{font-size:.86rem;padding:7px 11px}
+    .seq{width:100%}
+    .seq-grid{grid-template-columns:1fr}
+    .seq-lbl{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fx-grain,.gate,.seq{animation:none}
+  }
+  /*/LAB*/
+
+  /* ---------------- responsive + fallbacks ---------------- */
+  @media (max-width:860px){
+    .row{grid-template-columns:1fr;gap:14px}
+    .row .act{flex-direction:row;align-items:center;justify-content:space-between}
+    .bio-cols{columns:1}
+    .mentors{grid-template-columns:1fr}
+    .mentors .m-label{max-width:none;padding:18px 0 4px}
+    .mentors .m{border-left:none;border-top:1px solid var(--line);padding:18px 0}
+    .redblock{height:calc(clamp(150px,26vh,300px) + var(--hero-top))}
+    .hero{--hero-top:110px}
+    .ab-ctl{gap:10px}
+  }
+  @media (max-width:640px){
+    nav a.lnk{display:none}
+    .hd{height:64px;gap:10px}
+    nav{gap:10px}
+    nav .btn{padding:10px 15px}
+    .hero-corner.l{display:none}
+    .vinyl{width:min(92vw,470px)}
+    .ab button{font-size:.86rem;padding:7px 10px 6px}
+  }
+  @media (max-width:760px){
+    /* phones: the collage becomes a two-column stack (laid out by the script); the quote reads like a pasted label */
+    .mood figure.f{z-index:1}
+    .mood-quote{font-size:clamp(2.2rem,10.5vw,3.2rem);line-height:1.1}
+    .mood-quote span{background:var(--bone);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rv,.row{opacity:1;transform:none;transition:none}
+    .artwall-track,.hero-corner.r i,.redblock,.hero-wm img,.hero-sub,.hero-corner,.vinyl svg,.banner-img img{animation:none}
+    *{transition-duration:.01ms !important}
+  }
+</style>
+
+<script>window.TG_HERO = {"hero": "pfilm", "type": "faded", "tint": "light"};</script>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="ThankGOD — home">
+      <img class="only-light" src="assets/emblem-black.png" alt="ThankGOD emblem — a brushed letter G around a T with red stripes">
+      <img class="only-dark" src="assets/emblem-white.png" alt="ThankGOD emblem — a brushed letter G around a T with red stripes">
+      <span>THANK GOD</span>
+    </a>
+    <nav aria-label="Site">
+      <a class="lnk" href="#beats">Beats</a>
+      <a class="lnk" href="#mixes">Mixes</a>
+      <a class="lnk" href="#about">About</a>
+      <a class="btn red" href="contact.html">Work with me</a>
+      <div class="theme">
+        <button class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme">
+          <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+          <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+          <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+        </button>
+        <div class="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button type="button" role="menuitemradio" data-set="light" aria-checked="false">Light</button>
+          <button type="button" role="menuitemradio" data-set="dark" aria-checked="false">Dark</button>
+          <button type="button" role="menuitemradio" data-set="system" aria-checked="false">System</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!--LAB-->
+    <div class="frame" aria-hidden="true">
+      <div class="gate">
+        <div class="reel">
+          <img class="still on" src="assets/still-room-1.jpg" alt="" loading="lazy">
+          <img class="still" src="assets/tile-gear2.jpg" alt="" loading="lazy">
+          <img class="still" src="assets/still-room-2.jpg" alt="" loading="lazy">
+          <img class="still" src="assets/tile-keys.jpg" alt="" loading="lazy">
+          <img class="still" src="assets/still-room-3.jpg" alt="" loading="lazy">
+          <img class="still" src="assets/tile-rack.jpg" alt="" loading="lazy">
+        </div>
+        <div class="fxg fx-dim"></div><div class="fxg fx-flash"></div>
+      </div>
+      <div class="fxg fx-vig"></div><div class="fxg fx-grain"></div><canvas class="fxg fx-canvas"></canvas>
+    </div>
+    <!--/LAB-->
+    <div class="wrap hero-stage">
+      <div class="redblock" aria-hidden="true"></div>
+      <h1 class="hero-wm"><img src="assets/wordmark-ink.png" alt="THANK GOD"></h1>
+      <div class="hero-sub">
+        <p class="role">Producer <i>–</i> Mix Engineer</p>
+        <a class="btn" href="#beats">Hear the music</a>
+      </div>
+      <!--LAB-->
+      <div class="seq" aria-hidden="true"><div class="seq-grid"></div></div>
+      <!--/LAB-->
+    </div>
+
+    <div class="vinyl" id="vinyl" title="Spin it">
+      <svg viewBox="0 0 400 400" id="vinylSvg" aria-hidden="true">
+        <defs>
+          <radialGradient id="discShade" cx="42%" cy="38%" r="72%">
+            <stop offset="0%" stop-color="#221e16"/>
+            <stop offset="55%" stop-color="#16140f"/>
+            <stop offset="100%" stop-color="#0c0b08"/>
+          </radialGradient>
+          <radialGradient id="labelShade" cx="46%" cy="42%" r="66%">
+            <stop offset="0%" stop-color="#f0272e"/>
+            <stop offset="72%" stop-color="#ed1c24"/>
+            <stop offset="100%" stop-color="#c9151c"/>
+          </radialGradient>
+          <filter id="sheenBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+          <path id="lblpath" d="M200,200 m -50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/>
+        </defs>
+        <g id="vinylRot">
+          <circle cx="200" cy="200" r="197" fill="url(#discShade)"/>
+          <circle cx="200" cy="200" r="196.2" fill="none" stroke="rgba(239,236,227,.14)" stroke-width=".9"/>
+          <circle cx="200" cy="200" r="193.5" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.6"/>
+          <g id="grooves"></g>
+          <circle cx="200" cy="200" r="77" fill="none" stroke="rgba(239,236,227,.07)" stroke-width=".8"/>
+          <circle cx="200" cy="200" r="72" fill="#131109"/>
+          <circle cx="200" cy="200" r="72" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="66" fill="url(#labelShade)"/>
+          <circle cx="200" cy="200" r="63.5" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".7"/>
+          <circle cx="200" cy="200" r="60.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width=".6"/>
+          <text font-family="'Instrument Sans',Arial,sans-serif" font-weight="700" font-size="11.5" letter-spacing="2.6" fill="#efece3">
+            <textPath href="#lblpath">THANKGOD · PRODUCER · MIX ENGINEER ·</textPath>
+          </text>
+          <text x="200" y="181" text-anchor="middle" font-family="'Instrument Sans',Arial,sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.2" fill="#efece3">SIDE A</text>
+          <text x="200" y="221" text-anchor="middle" font-family="'Instrument Sans',Arial,sans-serif" font-weight="600" font-size="6" letter-spacing="1" fill="rgba(239,236,227,.85)">33⅓ RPM · STEREO</text>
+          <circle cx="200" cy="200" r="9.5" fill="rgba(0,0,0,.28)"/>
+          <circle cx="200" cy="200" r="7" fill="#efece3"/>
+          <circle cx="200" cy="200" r="7" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".8"/>
+        </g>
+        <g id="vinylSheen" filter="url(#sheenBlur)" style="mix-blend-mode:screen">
+          <path d="M200,200 L74,44 A197,197 0 0 1 148,12 Z" fill="rgba(239,236,227,.14)"/>
+          <path d="M200,200 L326,356 A197,197 0 0 1 252,388 Z" fill="rgba(239,236,227,.10)"/>
+          <path d="M200,200 L368,118 A197,197 0 0 1 384,166 Z" fill="rgba(239,236,227,.05)"/>
+          <path d="M200,200 L32,282 A197,197 0 0 1 16,234 Z" fill="rgba(239,236,227,.04)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!--LAB-->
+    <div class="fx" aria-hidden="true"><canvas class="fxg fx-canvas"></canvas><div class="fxg fx-grain"></div><div class="fxg fx-grain fx-grain-in"></div><div class="fxg fx-tint"></div><div class="fxg fx-lift"></div><div class="fxg fx-vig"></div><div class="fxg fx-dim"></div><div class="fxg fx-flash"></div></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <!-- projected print: a slightly hand-printed edge, soft focus with a faint halo, blacks faded to a warm brown-black.
+           The ink texture itself lives in the wordmark-print-*.png files (the real logo masked through generated print textures). -->
+      <!-- the hand-printed edge, applied to the wordmark and the role line only (the button and corners stay straight) -->
+      <filter id="print-edge" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="print" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation=".55" result="soft"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="halo"/>
+        <feComposite in="soft" in2="halo" operator="arithmetic" k2=".8" k3=".2" result="mix"/>
+        <feComponentTransfer in="mix">
+          <feFuncR type="linear" slope=".84" intercept=".11"/>
+          <feFuncG type="linear" slope=".84" intercept=".075"/>
+          <feFuncB type="linear" slope=".84" intercept=".05"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <!--/LAB-->
+
+    <span class="hero-corner l">Beats · Mixes · Production</span>
+    <span class="hero-corner r">Scroll <i aria-hidden="true"></i></span>
+  </section>
+
+  <!-- ============ ART WALL ============ -->
+  <div class="artwall" aria-hidden="true">
+    <div class="artwall-track">
+      <div class="set">
+        <figure class="tile"><img src="assets/art-01.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-02.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-03.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-04.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-05.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-06.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-07.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-08.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-09.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-10.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-11.jpg" alt=""></figure>
+      </div>
+      <div class="set">
+        <figure class="tile"><img src="assets/art-01.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-02.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-03.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-04.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-05.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-06.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-07.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-08.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-09.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-10.jpg" alt=""></figure>
+        <figure class="tile"><img src="assets/art-11.jpg" alt=""></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BEATS ============ -->
+  <section id="beats" class="works">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 class="rv">Beats</h2>
+        <span class="note rv">Original production — find your lane by genre</span>
+      </div>
+      <div class="rows" id="beatRows"></div>
+      <p class="works-note rv" id="beatNote">Every row streams the real track on the finished site, linked out to Spotify, Apple Music and YouTube.</p>
+    </div>
+  </section>
+
+  <!-- ============ MIXES ============ -->
+  <section id="mixes" class="works alt">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 class="rv">Mixes</h2>
+        <span class="note rv">Records mixed at the ThankGOD desk — across genres</span>
+      </div>
+      <div class="rows" id="mixRows"></div>
+      <p class="works-note rv" id="mixNote">Hit play, then flip Before / After to hear the rough mix against the final.</p>
+    </div>
+  </section>
+
+  <!-- ============ MOODBOARD ============ -->
+  <!-- A parallax collage around a pinned quote. To add a photo, copy a figure line, change the src and the
+       width/height to the photo's pixel size, then place it: --x = left edge (% of the page width), --y = top
+       (% of the section height), --w = width (vw), --d = depth (positive moves faster and sits in front,
+       negative moves slower and sinks back). Classes: f = in front of the quote, b = behind it, duo = red duotone. Keep --x plus
+       --w at 98 or less so nothing runs off the right edge. Front images passing over the quote now and then is intended. -->
+  <section id="mood" class="mood" aria-label="Moodboard">
+    <div class="mood-pin"><p class="mood-quote"><span>The music has always been the point<i class="p">.</i></span></p></div>
+    <figure class="f" style="--x:66%;--y:1%;--w:31vw;--d:0.3"><img src="assets/mood-room-warm.jpg" alt="" width="1150" height="862" loading="lazy"></figure>
+    <figure class="b" style="--x:24%;--y:12%;--w:13vw;--d:-0.35"><img src="assets/mood-mixer.jpg" alt="" width="720" height="720" loading="lazy"></figure>
+    <figure class="b" style="--x:83%;--y:16%;--w:15vw;--d:-0.3"><img src="assets/mood-tapes.jpg" alt="" width="736" height="920" loading="lazy"></figure>
+    <figure class="duo" style="--x:4%;--y:27%;--w:18vw;--d:0.12"><img src="assets/tile-gear2.jpg" alt="" width="800" height="800" loading="lazy"></figure>
+    <figure class="b" style="--x:22%;--y:36%;--w:14vw;--d:-0.3"><img src="assets/mood-lamp.jpg" alt="" width="720" height="900" loading="lazy"></figure>
+    <figure class="b" style="--x:77%;--y:43%;--w:20vw;--d:-0.4"><img src="assets/mood-room-night.jpg" alt="" width="1150" height="862" loading="lazy"></figure>
+    <figure class="b" style="--x:2%;--y:46%;--w:15vw;--d:-0.35"><img src="assets/mood-amber.jpg" alt="" width="720" height="900" loading="lazy"></figure>
+    <figure style="--x:70%;--y:55%;--w:25vw;--d:0.15"><img src="assets/mood-pads.jpg" alt="" width="1000" height="574" loading="lazy"></figure>
+    <figure class="b" style="--x:83%;--y:64%;--w:15vw;--d:-0.25"><img src="assets/mood-records.jpg" alt="" width="736" height="750" loading="lazy"></figure>
+    <figure class="b" style="--x:2%;--y:68%;--w:20vw;--d:-0.25"><img src="assets/mood-rack.jpg" alt="" width="1000" height="571" loading="lazy"></figure>
+    <figure class="f" style="--x:7%;--y:76%;--w:16vw;--d:0.4"><img src="assets/mood-speakers.jpg" alt="" width="640" height="960" loading="lazy"></figure>
+    <figure class="f duo" style="--x:66%;--y:76%;--w:20vw;--d:0.4"><img src="assets/tile-gear1.jpg" alt="" width="800" height="800" loading="lazy"></figure>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about">
+    <div class="banner">
+      <div class="banner-img" aria-hidden="true"><img src="assets/banner-room.jpg" alt="" width="2000" height="1000" loading="lazy"></div>
+      <div class="wrap banner-inner"><h2 class="statement rv">Good music should make you feel something<span class="p">.</span></h2></div>
+    </div>
+    <div class="wrap sec">
+      <div class="bio-cols rv d1">
+        <p><b class="tg">ThankGOD</b> is the creative identity of producer and mix engineer <strong>David Taylor</strong>, built around a simple belief: good music should make you feel something — and getting to make it is something worth being grateful for.</p>
+        <p><b class="tg">ThankGOD</b> brings a love for soulful, timeless music into modern Hip-Hop and R&amp;B. Whether producing or mixing, the goal is simple: serve the song, protect what makes the artist unique, and make the record feel as good as it sounds.</p>
+        <p>The <b class="tg">ThankGOD</b> story is being built the same way the music is — through the work. Along the way, David has had the opportunity to learn closely from respected engineers and producers, relationships that continue to sharpen his craft and shape the way he approaches making records.</p>
+        <p>For <b class="tg">ThankGOD</b>, the music has always been the point.</p>
+        <p>Good music.<br>Artists with something to say.<br>Records with feeling.<br>And the willingness to keep working until it's right.</p>
+        <p><b class="tg">ThankGOD</b> is about gratitude.</p>
+        <p>Gratitude for the gift.<br>Gratitude for the opportunity.<br>Gratitude for the people we get to create with.<br>And ultimately, gratitude to God—the One who made any of it possible.</p>
+      </div>
+      <div class="mentors rv" aria-label="Mentors">
+        <div class="m-label">Learned closely from</div>
+        <div class="m"><b>Rachel Alina</b><span>Katy Perry · P!nk · Helado Negro · Gabriel Garzón-Montano · Berklee faculty</span></div>
+        <div class="m"><b>Ian Kimmel</b><span>Anderson .Paak · BTS · H.E.R. · Mary J. Blige · Daniel Caesar · 15 platinum &amp; gold records, 5 Grammy nominations</span></div>
+        <div class="m"><b>Zach Cooper</b><span>Grammy-winning composer &amp; producer · Leon Bridges · SZA · The Weeknd · Jazmine Sullivan · Jon Batiste</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK WITH ME ============ -->
+  <section id="contact" class="cta-sec">
+    <div class="wrap sec">
+      <h2 class="rv">Let's make something worth being grateful for<span class="p">.</span></h2>
+      <p class="rv">Custom beats, beat packs, mixing and production — for artists with something to say.</p>
+      <a class="btn red big rv d1" href="contact.html">Work with me →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img class="wm" src="assets/wordmark-cream.png" alt="THANK GOD">
+    <p class="fine">ThankGOD — David Taylor · Producer &amp; Mix Engineer</p>
+  </div>
+</footer>
+
+<!--LAB-->
+<div class="lab" role="group" aria-label="Hero option (review tool)">
+  <span class="lab-tag">Hero</span>
+  <button type="button" data-opt="record" aria-pressed="false">Record</button>
+  <button type="button" data-opt="film" aria-pressed="false">Projector</button>
+  <button type="button" data-opt="frame" aria-pressed="false">Film frame</button>
+  <button type="button" data-opt="seq" aria-pressed="false">Sequencer</button>
+  <button type="button" data-opt="still" aria-pressed="false">Still</button>
+  <button type="button" data-opt="print" aria-pressed="false">Still print</button>
+  <button type="button" data-opt="pfilm" aria-pressed="false">Print + projector</button>
+  <a class="lab-alt" data-alt="https://thankgod-dark.vercel.app/hero-lab.html" href="https://thankgod-dark.vercel.app/hero-lab.html">See on dark →</a>
+</div>
+<div class="lab lab-type" role="group" aria-label="Wordmark print (review tool)">
+  <span class="lab-tag">Type</span>
+  <button type="button" data-type="clean" aria-pressed="false">Clean</button>
+  <button type="button" data-type="letterpress" aria-pressed="false">Letterpress</button>
+  <button type="button" data-type="screenprint" aria-pressed="false">Screen print</button>
+  <button type="button" data-type="faded" aria-pressed="false">Faded</button>
+  <button type="button" data-type="film" aria-pressed="false">Film</button>
+  <span class="lab-tint" role="group" aria-label="Projector tint">
+    <span class="lab-tag">Tint</span>
+    <button type="button" data-tint="light" aria-pressed="false">Light</button>
+    <button type="button" data-tint="medium" aria-pressed="false">Medium</button>
+    <button type="button" data-tint="deep" aria-pressed="false">Deep</button>
+  </span>
+  <span hidden class="ink-tiles"><img data-ink="letterpress" src="assets/ink-letterpress.png" alt="" loading="lazy"><img data-ink="screenprint" src="assets/ink-screenprint.png" alt="" loading="lazy"><img data-ink="faded" src="assets/ink-faded.png" alt="" loading="lazy"><img data-ink="film" src="assets/ink-film.png" alt="" loading="lazy"></span>
+  <!-- the printed wordmarks: the real logo masked through generated ink textures (tools/ink-mask.html). Not loaded until chosen. -->
+  <span hidden class="wm-prints"><img data-type="letterpress" src="assets/wordmark-print-letterpress.png" alt="" loading="lazy"><img data-type="screenprint" src="assets/wordmark-print-screenprint.png" alt="" loading="lazy"><img data-type="faded" src="assets/wordmark-print-faded.png" alt="" loading="lazy"><img data-type="film" src="assets/wordmark-print-film.png" alt="" loading="lazy"></span>
+</div>
+<!--/LAB-->
+
+<!-- Placeholder content. The real content is content/site.json, which the Studio (studio.html) writes; these show
+     until that file exists, and in local previews where it can't be fetched. build.py also seeds site.json from this. -->
+<script type="application/json" id="tg-defaults">
+{
+  "beats": [
+    {"id": "b1", "title": "Gratitude",    "genre": "Trap",     "bpm": 92},
+    {"id": "b2", "title": "Golden",       "genre": "R&B",      "bpm": 84},
+    {"id": "b3", "title": "Corner Store", "genre": "Boom Bap", "bpm": 90},
+    {"id": "b4", "title": "First Fruits", "genre": "Soul",     "bpm": 88}
+  ],
+  "mixes": [
+    {"id": "m1", "title": "Homecoming",      "genre": "Pop",        "artist": "J. Rivers",    "credit": "mix",              "year": 2026, "demo": 0},
+    {"id": "m2", "title": "Sunday Drive",    "genre": "R&B",        "artist": "Mercy Lane",   "credit": "mix & production", "year": 2026, "demo": 1},
+    {"id": "m3", "title": "Better Days",     "genre": "Indie Rock", "artist": "K. Whitfield", "credit": "mix",              "year": 2025, "demo": 2},
+    {"id": "m4", "title": "Overflow — Live", "genre": "Worship",    "artist": "The Assembly", "credit": "mix",              "year": 2025, "demo": 3}
+  ],
+  "details": {"email": "hello@thankgod.studio", "instagram": "", "youtube": "", "spotify": "", "soundcloud": ""}
+}
+</script>
+
+<script>
+  // ---------- site content ----------
+  // What David manages comes from content/site.json: beats, mixes, the artwork strip, the moodboard photos and the contact
+  // details. See the tg-defaults block above for the shape of the lists.
+  //   beat: {id, title, genre, bpm, audio, art}      audio = the preview clip (an mp3 under media/), art = its cover (optional)
+  //   mix:  {id, title, genre, artist, credit, year, before, after, art}
+  //         before/after = rough and final clips cut at the same points. With both, the row gets a Before / After switch;
+  //         with only one of them it plays as a single track.
+  const DEFAULTS = JSON.parse(document.getElementById('tg-defaults').textContent);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  // demo grooves for placeholder mixes: an entry with "demo": n and no audio files plays DEMOS[n], mixed two ways
+  const DEMOS = [
+    {bpm:100, room:1.4, kick:'9000900090009000', snare:'0000900000009000', hat:'6050605060506050', open:'0000000000000070',
+     bass:'9000909000909090', chords:[[60,64,67,72],[59,62,67,71],[57,60,64,69],[57,60,65,69]], roots:[36,43,45,41],
+     parts:[{type:'pad', pat:'9000000000000000'}, {type:'ep', pat:'0000000700000070'}]},
+    {bpm:74, swing:.6, room:1.9, kick:'9000000700900000', snare:'0000900000009000', hat:'5030503050305030',
+     bass:'9000000700900000', chords:[[55,58,62,65],[51,55,58,62],[48,51,55,58],[50,55,56,60]], roots:[39,36,32,34],
+     parts:[{type:'ep', pat:'9000000000600000'}]},
+    {bpm:124, room:1.1, kick:'9000000090900000', snare:'0000900000009000', hat:'7070707070707070',
+     bass:'9090909090909090', chords:[[50,57,62],[45,52,57],[47,54,59],[43,50,55]], roots:[38,33,35,31],
+     parts:[{type:'power', pat:'9070907090709070'}]},
+    {bpm:68, room:3.2, kick:'9000000000000000', snare:'0000000090000000', hat:'3000300030003000',
+     bass:'9000000000000000', chords:[[55,59,62,67],[54,57,62,66],[52,55,59,62],[48,55,62,64]], roots:[43,42,40,36],
+     parts:[{type:'pad', pat:'9000000000000000'}, {type:'arp', pat:'6040604060406040'}]}
+  ];
+
+  // ---------- the row player ----------
+  // A mix row plays the rough mix and the final mix in sync and flips between them mid-play; a beat row plays its one clip.
+  // A placeholder mix (no files) synthesises a short demo groove, mixed both ways.
+  const AB = (() => {
+    let ac = null, out = null, active = null;
+    const players = [];
+    function audio(){
+      if(!ac){ ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); }
+      if(ac.state === 'suspended') ac.resume();
+      return ac;
+    }
+    const clock = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+    function peaksOf(buf, n){
+      const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+      const step = Math.max(1, Math.floor(L.length / n)), p = new Float32Array(n);
+      for(let i = 0; i < n; i++){
+        let m = 0; const e = Math.min(L.length, (i + 1) * step);
+        for(let j = i * step; j < e; j += 16){ const v = Math.max(Math.abs(L[j]), Math.abs(R[j])); if(v > m) m = v; }
+        p[i] = m;
+      }
+      return p;
+    }
+    async function load(item){
+      const get = url => fetch(url).then(r => { if(!r.ok) throw new Error('audio ' + r.status); return r.arrayBuffer(); })
+        .then(b => new Promise((ok, no) => audio().decodeAudioData(b, ok, no)));
+      if(item.before && item.after){ const [before, after] = await Promise.all([get(item.before), get(item.after)]); return {before, after}; }
+      const one = item.audio || item.after || item.before;                 // a single file plays on its own, whichever slot it came from
+      if(one) return {after: await get(one)};
+      const [before, after] = await Promise.all([renderDemo(DEMOS[item.demo], false), renderDemo(DEMOS[item.demo], true)]);
+      return {before, after};
+    }
+    function Player(row, item){
+      const wave = row.querySelector('.ab-wave'), cx = wave.getContext('2d');
+      const label = row.querySelector('.ab-state'), time = row.querySelector('.ab-time');
+      const bB = row.querySelector('.ab-b'), bA = row.querySelector('.ab-a'), play = row.querySelector('.playb');
+      const st = {side: 'after', mix: 1, buf: null, pk: null, src: null, g: null, playing: false, pos: 0, t0: 0, dur: 0, job: null, raf: 0, bins: 0};
+      let W = 0, H = 0, api = null;
+      const now = () => st.playing ? Math.min(st.dur, ac.currentTime - st.t0) : st.pos;
+      function size(){
+        const r = wave.getBoundingClientRect(); if(!r.width) return;
+        const d = Math.min(2, devicePixelRatio || 1);
+        W = wave.width = Math.round(r.width * d); H = wave.height = Math.round(r.height * d);
+        const n = Math.max(48, Math.floor(r.width / 5));
+        if(st.buf && n !== st.bins){
+          st.bins = n;
+          const a = peaksOf(st.buf.after, n), b = st.buf.before ? peaksOf(st.buf.before, n) : a;
+          let m = 0; for(let i = 0; i < n; i++) m = Math.max(m, b[i], a[i]);
+          st.pk = {before: b.map(v => v / (m || 1)), after: a.map(v => v / (m || 1))};
+        }
+        draw();
+      }
+      function draw(){
+        if(!W || !st.pk) return;
+        const cs = getComputedStyle(row), ink = cs.getPropertyValue('--ink').trim(), red = cs.getPropertyValue('--red').trim();
+        const n = st.bins, bw = W / n, f = st.dur ? now() / st.dur : 0, bar = Math.max(1, Math.round(bw * .56));
+        cx.clearRect(0, 0, W, H); cx.fillStyle = ink;
+        for(let i = 0; i < n; i++){
+          const v = st.pk.before[i] + (st.pk.after[i] - st.pk.before[i]) * st.mix, hh = Math.max(2, Math.round(v * H * .94));
+          cx.globalAlpha = (i + .5) / n <= f ? 1 : .2;
+          cx.fillRect(Math.round(i * bw), Math.round((H - hh) / 2), bar, hh);
+        }
+        cx.globalAlpha = 1; cx.fillStyle = red; cx.fillRect(Math.round(f * W) - 1, 0, Math.max(2, Math.round(W / 600)), H);
+        time.textContent = clock(now()) + ' / ' + clock(st.dur);
+      }
+      function animate(){
+        if(st.raf) return;
+        const step = () => {
+          const target = st.side === 'after' ? 1 : 0;
+          st.mix += (target - st.mix) * .22; if(Math.abs(target - st.mix) < .003) st.mix = target;
+          if(st.playing && now() >= st.dur - .02){ halt(); st.playing = false; st.pos = 0; setPlaying(false); }
+          draw();
+          st.raf = (st.playing || st.mix !== target) ? requestAnimationFrame(step) : 0;
+        };
+        st.raf = requestAnimationFrame(step);
+      }
+      function setSide(side){
+        st.side = side;
+        if(bB){
+          bB.setAttribute('aria-pressed', String(side === 'before')); bA.setAttribute('aria-pressed', String(side === 'after'));
+          label.innerHTML = side === 'after' ? '<b>After</b>Final mix' : '<b>Before</b>Rough mix';
+        }
+        if(st.g && st.g.before){ const t = ac.currentTime; st.g.before.gain.setTargetAtTime(side === 'before' ? 1 : 0, t, .012); st.g.after.gain.setTargetAtTime(side === 'after' ? 1 : 0, t, .012); }
+        animate();
+      }
+      function setPlaying(on){
+        row.classList.toggle('playing', on); play.setAttribute('aria-pressed', String(on));
+        play.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + item.title);
+      }
+      function start(at){
+        const a = audio(), keys = st.buf.before ? ['before', 'after'] : ['after'];
+        if(!st.g) st.g = {};
+        for(const k of keys){
+          if(!st.g[k]){ st.g[k] = a.createGain(); st.g[k].connect(out); }
+          st.g[k].gain.cancelScheduledValues(0); st.g[k].gain.value = (keys.length === 1 || st.side === k) ? 1 : 0;
+        }
+        const t = a.currentTime + .05; st.src = {};
+        for(const k of keys){ const s = a.createBufferSource(); s.buffer = st.buf[k]; s.connect(st.g[k]); s.start(t, at); st.src[k] = s; }
+        st.t0 = t - at; st.playing = true; setPlaying(true); animate();
+      }
+      function halt(){ if(!st.src) return; for(const k in st.src){ try{ st.src[k].stop(); }catch(e){} st.src[k].disconnect(); } st.src = null; }
+      function pause(){ if(!st.playing) return; st.pos = now(); halt(); st.playing = false; setPlaying(false); draw(); }
+      function release(){ if(st.playing) return; st.buf = null; st.job = null; }     // free the decoded audio of rows that aren't playing
+      async function toggle(){
+        if(st.playing){ pause(); return; }
+        players.forEach(p => { if(p !== api){ p.pause(); p.release(); } });
+        document.querySelectorAll('.row.playing').forEach(r => { if(r !== row){ r.classList.remove('playing'); const b = r.querySelector('.playb'); if(b) b.setAttribute('aria-pressed', 'false'); } });
+        active = api; audio();
+        if(!st.buf){
+          row.classList.add('loading');
+          try{ st.job = st.job || load(item); st.buf = await st.job; }
+          catch(e){ row.classList.remove('loading'); st.job = null; row.classList.add('ab-on'); label.textContent = 'This track could not load.'; return; }
+          row.classList.remove('loading');
+          st.dur = st.buf.before ? Math.min(st.buf.before.duration, st.buf.after.duration) : st.buf.after.duration;
+          row.classList.add('ab-on'); st.bins = 0; size();
+          if(active !== api) return;            // another row was started while this one was loading
+        }
+        row.classList.add('ab-on');
+        if(st.pos >= st.dur - .05) st.pos = 0;
+        start(st.pos);
+      }
+      function seek(e){
+        if(!st.buf) return;
+        const r = wave.getBoundingClientRect(), at = Math.min(.999, Math.max(0, (e.clientX - r.left) / r.width)) * st.dur;
+        if(st.playing){ halt(); start(at); } else { st.pos = at; draw(); }
+      }
+      play.addEventListener('click', toggle);
+      const warm = () => { if(!st.job) st.job = load(item); };   // start rendering as the pointer arrives, so play feels instant
+      row.addEventListener('pointerenter', warm, {once: true}); play.addEventListener('focus', warm, {once: true});
+      if(bB){ bB.addEventListener('click', () => setSide('before')); bA.addEventListener('click', () => setSide('after')); }
+      wave.addEventListener('pointerdown', seek);
+      addEventListener('resize', () => { if(st.buf) size(); });
+      setSide('after');
+      api = {pause, release, row, st};
+      return api;
+    }
+    return {
+      add(row, item){ const p = Player(row, item); players.push(p); return p; },
+      pauseAll(){ players.forEach(p => p.pause()); },
+      reset(){ players.forEach(p => p.pause()); players.length = 0; active = null; },
+      players
+    };
+  })();
+
+  // ---------- demo grooves: placeholder audio, synthesised and mixed two ways in an OfflineAudioContext ----------
+  // The rough mix is everything summed in mono: boomy bass, buried snare, loud hats, dull keys, no space.
+  // The final mix is balanced, EQ'd, panned and widened, with reverb, drum-bus glue and a limiter.
+  function renderDemo(sp, mixed){
+    const sr = 44100, six = 60 / sp.bpm / 4, bars = 8;
+    const oc = new OfflineAudioContext(2, Math.ceil((bars * 16 * six + 1.6) * sr), sr);
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const gainN = v => { const g = oc.createGain(); g.gain.value = v; return g; };
+    const biq = (type, f, q, g) => { const b = oc.createBiquadFilter(); b.type = type; b.frequency.value = f; if(q != null) b.Q.value = q; if(g != null) b.gain.value = g; return b; };
+    const comp = (th, ra, at, re, kn) => { const c = oc.createDynamicsCompressor(); c.threshold.value = th; c.ratio.value = ra; c.attack.value = at; c.release.value = re; c.knee.value = kn; return c; };
+    const chain = (...n) => { for(let i = 0; i < n.length - 1; i++) n[i].connect(n[i + 1]); return n[0]; };
+    const nb = oc.createBuffer(1, sr, sr); { const d = nb.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const noise = (t, d) => { const s = oc.createBufferSource(); s.buffer = nb; s.start(t, Math.random() * .6, d + .05); return s; };
+
+    const master = oc.createGain();
+    if(mixed) chain(master, comp(-18, 2.5, .02, .25, 6), biq('lowshelf', 90, null, 1.5), biq('highshelf', 8500, null, 3.5), gainN(1.7), comp(-3, 20, .002, .06, 0), oc.destination);
+    else chain(master, gainN(.7), oc.destination);
+    let verb = null;
+    if(mixed){
+      const n = Math.floor(sr * (sp.room || 1.6)), ir = oc.createBuffer(2, n, sr);
+      for(let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+      verb = oc.createConvolver(); verb.buffer = ir; chain(verb, biq('lowpass', 5200, .5), gainN(.5), master);
+    }
+    const drums = mixed ? chain(comp(-20, 4, .005, .14, 4), gainN(1.45), master) : master;
+    function strip(o){
+      const inp = oc.createGain(); let n = inp;
+      const add = node => { n.connect(node); n = node; };
+      if(o.hp) add(biq('highpass', o.hp, .7));
+      if(o.lp) add(biq('lowpass', o.lp, .7));
+      if(o.boom) add(biq('lowshelf', 140, null, o.boom));
+      if(o.comp) add(comp(...o.comp));
+      add(gainN(o.gain));
+      const dest = o.bus || master;
+      if(o.width){ const m = oc.createChannelMerger(2), d = oc.createDelay(.05); d.delayTime.value = o.width; n.connect(m, 0, 0); n.connect(d); d.connect(m, 0, 1); m.connect(dest); }
+      else if(o.pan){ const p = oc.createStereoPanner(); p.pan.value = o.pan; n.connect(p); p.connect(dest); }
+      else n.connect(dest);
+      if(o.send && verb) chain(n, gainN(o.send), verb);
+      return inp;
+    }
+    const ch = mixed ? {
+      kick: strip({gain: 1, bus: drums}), snare: strip({gain: .7, hp: 120, send: .2, bus: drums}),
+      hat: strip({gain: .2, hp: 6500, pan: .3, bus: drums}), bass: strip({gain: .78, hp: 38, comp: [-22, 4, .01, .2, 6]}),
+      keys: strip({gain: .55, hp: 220, width: .014, send: .3})
+    } : {
+      kick: strip({gain: .78}), snare: strip({gain: .42}), hat: strip({gain: .5}),
+      bass: strip({gain: 1.1, boom: 7}), keys: strip({gain: .95, lp: 1500})
+    };
+    const drive = new Float32Array(1024); for(let i = 0; i < 1024; i++) drive[i] = Math.tanh((i / 511.5 - 1) * 3);
+    const I = {
+      kick(t, v){
+        const o = oc.createOscillator(), g = oc.createGain();
+        o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(46, t + .11);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .42);
+        chain(o, g, ch.kick); o.start(t); o.stop(t + .45);
+        const c = oc.createGain(); c.gain.setValueAtTime(v * .3, t); c.gain.exponentialRampToValueAtTime(.001, t + .016);
+        chain(noise(t, .02), biq('highpass', 2500), c, ch.kick);
+      },
+      snare(t, v){
+        const g = oc.createGain(); g.gain.setValueAtTime(v * .9, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+        chain(noise(t, .22), biq('bandpass', 1900, .7), g, ch.snare);
+        const o = oc.createOscillator(), og = oc.createGain(); o.type = 'triangle';
+        o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(160, t + .08);
+        og.gain.setValueAtTime(v * .5, t); og.gain.exponentialRampToValueAtTime(.001, t + .12);
+        chain(o, og, ch.snare); o.start(t); o.stop(t + .14);
+      },
+      hat(t, v, open){
+        const d = open ? .3 : .045, g = oc.createGain();
+        g.gain.setValueAtTime(v * .5, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+        chain(noise(t, d), biq('highpass', 7200), g, ch.hat);
+      },
+      bass(t, m, d, v){
+        const o = oc.createOscillator(), o2 = oc.createOscillator(), f = biq('lowpass', 520, .9), g = oc.createGain();
+        o.frequency.value = hz(m); o2.type = 'triangle'; o2.frequency.value = hz(m);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .9, t + .012); g.gain.setTargetAtTime(v * .62, t + .05, .15); g.gain.setTargetAtTime(0, t + Math.max(.06, d - .04), .03);
+        o.connect(f); chain(o2, gainN(.35), f); chain(f, g, ch.bass);
+        o.start(t); o2.start(t); o.stop(t + d + .25); o2.stop(t + d + .25);
+      },
+      ep(t, notes, d, v){                                     // electric piano: a sine pair with a decaying FM bite
+        notes.forEach((m, i) => {
+          const tt = t + i * .011, f0 = hz(m), c = oc.createOscillator(), mo = oc.createOscillator(), mg = oc.createGain(), g = oc.createGain();
+          c.frequency.value = f0; mo.frequency.value = f0;
+          mg.gain.setValueAtTime(f0 * 1.5, tt); mg.gain.exponentialRampToValueAtTime(f0 * .12, tt + .7);
+          mo.connect(mg); mg.connect(c.frequency);
+          g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(v * .2, tt + .006); g.gain.exponentialRampToValueAtTime(v * .055, tt + .9); g.gain.setTargetAtTime(0, tt + d, .14);
+          chain(c, g, ch.keys); c.start(tt); mo.start(tt); c.stop(tt + d + .7); mo.stop(tt + d + .7);
+        });
+      },
+      pad(t, notes, d, v){
+        notes.forEach(m => {
+          const f = biq('lowpass', 1700, .5), g = oc.createGain();
+          for(const dt of [-8, 8]){ const o = oc.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = dt; o.connect(f); o.start(t); o.stop(t + d + 1); }
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .055, t + .4); g.gain.setTargetAtTime(0, t + d, .3);
+          chain(f, g, ch.keys);
+        });
+      },
+      power(t, notes, d, v){                                  // overdriven power chords
+        const sh = oc.createWaveShaper(), g = oc.createGain(), pre = gainN(.5); sh.curve = drive;
+        notes.forEach(m => { const o = oc.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.connect(pre); o.start(t); o.stop(t + d + .05); });
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .15, t + .005); g.gain.setTargetAtTime(v * .09, t + .02, .12); g.gain.setTargetAtTime(0, t + Math.max(.04, d - .02), .015);
+        chain(pre, sh, biq('lowpass', 3000, .7), g, ch.keys);
+      },
+      arp(t, notes, d, v, s){ I.ep(t, [notes[(s >> 1) % notes.length] + 12], d, v); }
+    };
+    const at = (b, s) => .05 + (b * 16 + s) * six + (s % 2 ? (2 * (sp.swing || .5) - 1) * six : 0);
+    const vel = (p, s) => p ? (+p[s] || 0) / 9 : 0;
+    const hold = (p, s) => { let k = s + 1; while(k < 16 && !(+p[k])) k++; return (k - s) * six; };
+    for(let b = 0; b < bars; b++){
+      const ci = b % sp.chords.length, chord = sp.chords[ci], root = sp.roots[ci];
+      for(let s = 0; s < 16; s++){
+        const t = at(b, s);
+        if(vel(sp.kick, s)) I.kick(t, vel(sp.kick, s));
+        if(vel(sp.snare, s)) I.snare(t, vel(sp.snare, s));
+        if(vel(sp.hat, s)) I.hat(t, vel(sp.hat, s) * (.82 + Math.random() * .18), false);
+        if(vel(sp.open, s)) I.hat(t, vel(sp.open, s), true);
+        if(vel(sp.bass, s)) I.bass(t, root, hold(sp.bass, s), vel(sp.bass, s));
+        for(const p of sp.parts) if(vel(p.pat, s)) I[p.type](t, chord, hold(p.pat, s), vel(p.pat, s), s);
+      }
+    }
+    return oc.startRendering().then(buf => {                 // peak-normalise: rough mix to -4.4 dBFS, final mix to -1 dBFS
+      let peak = 0;
+      for(let c = 0; c < buf.numberOfChannels; c++){ const d = buf.getChannelData(c); for(let i = 0; i < d.length; i++){ const v = d[i] < 0 ? -d[i] : d[i]; if(v > peak) peak = v; } }
+      const k = (mixed ? .89 : .6) / (peak || 1);
+      for(let c = 0; c < buf.numberOfChannels; c++){ const d = buf.getChannelData(c); for(let i = 0; i < d.length; i++) d[i] *= k; }
+      return buf;
+    });
+  }
+
+  // ---------- beats & mixes rows ----------
+  // A long list shows its first rows and keeps the rest behind "See all"; the genre links jump straight to one lane.
+  const ROWS = {beats: {mount: 'beatRows', cta: 'Need a beat like this? →', many: 'beats'}, mixes: {mount: 'mixRows', cta: 'Want a mix like this? →', many: 'mixes'}};
+  const SHOW = 5;                                              // rows on show before "See all" (a list of SHOW + 1 is simply shown whole)
+  function renderRows(kind, list){
+    const R = ROWS[kind], mount = document.getElementById(R.mount), ab = kind === 'mixes';
+    mount.textContent = '';
+    if(mount._filt) mount._filt.remove(); if(mount._more) mount._more.remove(); mount._filt = mount._more = null;
+    const anyArt = list.some(w => w.art), rows = [];
+    const isDemo = w => ab && !w.before && !w.after && !!DEMOS[w.demo], flips = w => !!(w.before && w.after) || isDemo(w);
+    list.forEach((w, i) => {
+      const canPlay = ab ? !!(w.before || w.after || isDemo(w)) : !!w.audio, flip = ab && flips(w);
+      const by = ab ? [w.artist, w.credit, w.year].filter(Boolean).join(' · ') : 'Original production' + (w.bpm ? ' · ' + w.bpm + ' BPM' : '');
+      const el = document.createElement('article');
+      el.className = ab ? 'row mix' : 'row';
+      el.style.transitionDelay = (Math.min(i, 6) * 0.09) + 's';
+      const play = `<button class="playb" aria-pressed="false" aria-label="Play ${esc(w.title)}${canPlay ? '' : ' (placeholder)'}">
+            <svg class="playi" viewBox="0 0 17 17"><path d="M4 2 L15 8.5 L4 15 Z" fill="currentColor"/></svg>
+            <svg class="pausei" viewBox="0 0 17 17"><path d="M4 2.5 h3.4 v12 H4 Z M9.6 2.5 H13 v12 H9.6 Z" fill="currentColor"/></svg>
+          </button>`;
+      // once any row in the list has a cover, the others get a plain sleeve so the titles stay in line
+      const cover = anyArt ? `<span class="cov${w.art ? '' : ' blank'}">${w.art ? `<img src="${esc(w.art)}" alt="" loading="lazy">` : ''}</span>` : '';
+      el.innerHTML = `
+        <div class="idx"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="g">${esc(w.genre)}</span></div>
+        <div class="ttl">${cover}<div class="tx"><h3>${esc(w.title)}</h3><p class="by">${esc(by)}</p></div></div>
+        <div class="act">
+          ${flip ? `<div class="ab-ctl"><div class="ab" role="group" aria-label="Compare the rough mix and the final mix"><button type="button" class="ab-b" aria-pressed="false">Before</button><button type="button" class="ab-a" aria-pressed="true">After</button></div>${play}</div>` : play}
+          <a class="cta" href="contact.html">${R.cta}</a>
+        </div>${canPlay ? `
+        <div class="ab-strip"><canvas class="ab-wave" aria-hidden="true"></canvas><div class="ab-meta"><span class="ab-state"></span><span class="ab-time"></span></div></div>` : ''}`;
+      mount.appendChild(el); rows.push(el);
+      if(window.__io) window.__io.observe(el);
+      const btn = el.querySelector('.playb'), cov = el.querySelector('.cov');
+      if(cov) cov.addEventListener('click', () => btn.click());
+      if(canPlay){ AB.add(el, w); return; }
+      btn.addEventListener('click', ()=>{                        // a placeholder row: the button only shows its pressed state
+        AB.pauseAll();
+        const on = el.classList.contains('playing');
+        document.querySelectorAll('.row.playing').forEach(r=>{
+          r.classList.remove('playing'); r.querySelector('.playb').setAttribute('aria-pressed','false');
+        });
+        if(!on){ el.classList.add('playing'); btn.setAttribute('aria-pressed','true'); }
+      });
+    });
+
+    // a long list: the first SHOW rows, then "See all"; genre links when there is more than one genre to choose from
+    const long = list.length > SHOW + 1, view = {open: false, genre: ''};
+    const genre = w => String(w.genre || '').trim(), genres = [...new Set(list.map(genre).filter(Boolean))];
+    let filt = null, more = null;
+    const apply = () => {
+      let k = 0;
+      rows.forEach((el, i) => {
+        const vis = view.genre ? genre(list[i]) === view.genre : (!long || view.open || i < SHOW);
+        if(vis && el.hidden) el.style.transitionDelay = (Math.min(k++, 8) * .05) + 's';      // rows coming into view arrive one after another
+        el.hidden = !vis;
+        if(!vis && el.classList.contains('playing')){ el.classList.remove('playing'); el.querySelector('.playb').setAttribute('aria-pressed', 'false'); }
+      });
+      AB.players.forEach(p => { if(p.row.hidden) p.pause(); });
+      if(more){
+        more.hidden = !!view.genre; more.setAttribute('aria-expanded', String(view.open));
+        more.querySelector('.more-n').textContent = view.open ? '' : `+${list.length - SHOW} more`;
+        more.querySelector('.more-t').textContent = view.open ? 'Show fewer' : `See all ${list.length} ${R.many}`;
+      }
+      if(filt) filt.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === view.genre)));
+    };
+    if(long){
+      if(genres.length > 1){
+        filt = document.createElement('div'); filt.className = 'filt'; filt.setAttribute('role', 'group'); filt.setAttribute('aria-label', `Show ${R.many} by genre`);
+        filt.innerHTML = `<button type="button" data-g="">All</button>` + genres.map(g => `<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+        filt.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; view.genre = b.dataset.g; apply(); });
+        mount.before(filt); mount._filt = filt;
+      }
+      more = document.createElement('button'); more.type = 'button'; more.className = 'more';
+      more.innerHTML = `<span class="more-n"></span><span class="more-t"></span><span class="more-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span>`;
+      more.addEventListener('click', () => {
+        view.open = !view.open; apply();
+        if(!view.open) document.getElementById(kind).scrollIntoView({block: 'start'});         // closing the list: back to its top, not the middle of the next section
+      });
+      mount.after(more); mount._more = more;
+    }
+    apply();
+
+    // a section with nothing in it steps aside, and so does its link in the menu
+    const sec = document.getElementById(kind); if(sec) sec.hidden = !list.length;
+    document.querySelectorAll(`nav a.lnk[href="#${kind}"]`).forEach(a => { a.hidden = !list.length; });
+    const note = document.getElementById(ab ? 'mixNote' : 'beatNote');
+    if(note){
+      if(ab){
+        const nFlip = list.filter(flips).length, nDemo = list.filter(isDemo).length;
+        note.hidden = !nFlip;
+        note.textContent = (nFlip === list.length ? 'Hit play, then flip Before / After to hear the rough mix against the final.'
+            : 'Where a row has a Before / After switch, flip it while the track plays to hear the rough mix against the final.')
+          + (nDemo ? (nDemo === list.length ? ' For now each row plays a demo groove generated in the browser.' : ' For now the placeholder rows play a demo groove generated in the browser.') : '');
+      }
+      else note.hidden = list.some(w => w.audio);
+    }
+  }
+
+  // ---------- artwork strip ----------
+  function renderArt(list){
+    const wall = document.querySelector('.artwall'); if(!wall || !list || !list.length) return;
+    const srcs = list.map(a => a.src);
+    const cur = [...wall.querySelectorAll('.artwall-track:not(.rev) .set:first-child img')].map(i => i.getAttribute('src'));
+    const two = getComputedStyle(document.documentElement).getPropertyValue('--wall-rows').trim() === '2';   // the dark site runs a second row the other way
+    let row = srcs.slice(); while(row.length < 8) row = row.concat(srcs);        // enough tiles to outrun the screen before the strip repeats
+    if(row.join('|') === cur.join('|') && !!wall.querySelector('.artwall-track.rev') === two) return;
+    const set = arr => '<div class="set">' + arr.map(s => `<figure class="tile"><img src="${esc(s)}" alt=""></figure>`).join('') + '</div>';
+    const track = (arr, rev) => `<div class="artwall-track${rev ? ' rev' : ''}" style="animation-duration:${(arr.length * 4.7).toFixed(1)}s">${set(arr)}${set(arr)}</div>`;
+    wall.innerHTML = track(row) + (two ? track(row.slice().reverse(), true) : '');
+  }
+  renderArt([...document.querySelectorAll('.artwall-track .set:first-child img')].map(i => ({src: i.getAttribute('src')})));
+
+  // ---------- moodboard ----------
+  // Photos fill these fifteen slots in order (then the pattern repeats further down). A slot is: layer (f = in front of the
+  // quote, b = behind), left edge %, top %, width vw, depth, and the photo shape (width / height) it was tuned for.
+  const MOOD_SLOTS = [
+    ['f', 2, 2, 21, .45, .667], ['f', 66, 1, 31, .3, 1.334], ['b', 24, 12, 13, -.35, 1], ['b', 83, 16, 15, -.3, .8], ['', 4, 27, 18, .12, 1],
+    ['f', 65, 28, 22, .5, .786], ['b', 22, 36, 14, -.3, .8], ['b', 77, 43, 20, -.4, 1.334], ['b', 2, 46, 15, -.35, .8], ['f', 17, 53, 19, .45, .667],
+    ['', 70, 55, 25, .15, 1.742], ['b', 83, 64, 15, -.25, .981], ['b', 2, 68, 20, -.25, 1.751], ['f', 7, 76, 16, .4, .667], ['f', 66, 76, 20, .4, 1]
+  ];
+  let moodRefresh = () => {};
+  function renderMood(list){
+    const mood = document.querySelector('.mood'); if(!mood || !list || !list.length) return;
+    const figs = [...mood.querySelectorAll('figure')];
+    if(list.length === figs.length && list.every((p, i) => p.src === figs[i].querySelector('img').getAttribute('src') && !!p.tint === figs[i].classList.contains('duo'))) return;
+    figs.forEach(f => f.remove());
+    const yU = i => MOOD_SLOTS[i % 15][2] + 92 * Math.floor(i / 15), maxY = Math.max(1, ...list.map((_, i) => yU(i)));
+    list.forEach((p, i) => {
+      const [layer, x, , w, d, shape] = MOOD_SLOTS[i % 15], a = (p.w && p.h) ? p.w / p.h : shape;
+      const ww = Math.max(9, Math.min(34, w * Math.sqrt(a / shape)));               // same area as the slot, whatever the photo's shape
+      const xx = Math.max(2, Math.min(98 - ww, x > 50 ? x + (w - ww) : x));        // right-hand photos stay anchored to the right
+      const fig = document.createElement('figure');
+      fig.className = (layer + (p.tint ? ' duo' : '')).trim();
+      fig.style.cssText = `--x:${+xx.toFixed(1)}%;--y:${+(yU(i) * 77 / maxY).toFixed(1)}%;--w:${+ww.toFixed(1)}vw;--d:${d}`;
+      fig.innerHTML = `<img src="${esc(p.src)}" alt="" ${p.w && p.h ? `width="${+p.w}" height="${+p.h}" ` : ''}loading="lazy">`;
+      mood.appendChild(fig);
+    });
+    mood.style.setProperty('--mood-scale', Math.max(.5, (maxY + 23) / 100).toFixed(2));
+    moodRefresh();
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- vinyl: micro-grooves, then spin (hover + scroll give it speed) ----------
+  const grooves = document.getElementById('grooves');
+  if(grooves){
+    let gsvg = '';
+    for(let r = 82; r <= 190; r += 2.2){
+      const bright = (Math.round(r*10) % 19 === 0);
+      gsvg += `<circle cx="200" cy="200" r="${r.toFixed(1)}" fill="none" stroke="rgba(239,236,227,${bright ? 0.075 : 0.028})" stroke-width="${bright ? 0.9 : 0.55}"/>`;
+    }
+    grooves.innerHTML = gsvg;
+  }
+  const vinylRot = document.getElementById('vinylRot');
+  const vinylBox = document.getElementById('vinyl');
+  if(!reduced && vinylRot){
+    let angle = 0, vel = 24, target = 24, boost = 0, lastT = null, lastY = scrollY;
+    vinylBox.addEventListener('pointerenter', ()=>{ target = 170; });
+    vinylBox.addEventListener('pointerleave', ()=>{ target = 24; });
+    addEventListener('scroll', ()=>{ boost = Math.min(300, boost + Math.abs(scrollY - lastY) * 0.9); lastY = scrollY; }, {passive:true});
+    function spin(t){
+      if(lastT !== null){
+        const dt = Math.min(0.05, (t - lastT)/1000);
+        boost *= Math.pow(0.03, dt);
+        vel += ((target + boost) - vel) * Math.min(1, dt*3);
+        angle = (angle + vel*dt) % 360;
+        vinylRot.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      }
+      lastT = t; requestAnimationFrame(spin);
+    }
+    requestAnimationFrame(spin);
+  }
+
+  // ---------- moodboard + about banner: scroll parallax ----------
+  // Each figure sits exactly where its --x/--y put it when it crosses the middle of the screen; above and below
+  // that it is pushed by --d (positive = moves faster, in front; negative = slower, further back).
+  (() => {
+    const mood = document.querySelector('.mood'), banner = document.querySelector('.banner');
+    const bimg = banner && banner.querySelector('.banner-img');
+    let figs = [];
+    const collect = () => { figs = mood ? [...mood.querySelectorAll('figure')].map(el => ({el, d: parseFloat(el.style.getPropertyValue('--d')) || 0, img: el.querySelector('img')})) : []; };
+    collect();
+    // phones: lay the collage out as two staggered columns under the pinned quote
+    function layout(){
+      if(!mood) return;
+      const phone = innerWidth <= 760;
+      if(!phone){ figs.forEach(f => { f.el.style.left = f.el.style.top = f.el.style.width = ''; }); mood.style.height = ''; return; }
+      const gap = 12, colW = (mood.clientWidth - gap * 3) / 2, col = [innerHeight * .2, innerHeight * .2 + colW * .55];
+      figs.forEach(f => {
+        const k = col[0] <= col[1] ? 0 : 1, ar = (+f.img.getAttribute('height') || 1) / (+f.img.getAttribute('width') || 1);
+        f.el.style.left = (gap + k * (colW + gap)) + 'px'; f.el.style.top = col[k] + 'px'; f.el.style.width = colW + 'px';
+        col[k] += colW * ar + gap * 3;
+      });
+      mood.style.height = Math.round(Math.max(col[0], col[1]) + innerHeight * .25) + 'px';
+    }
+    layout();
+    moodRefresh = () => { collect(); layout(); };
+    if(reduced) { addEventListener('resize', layout); return; }
+    let queued = false;
+    function frame(){
+      queued = false;
+      const vh = innerHeight, mid = vh / 2;
+      if(mood){
+        const r = mood.getBoundingClientRect(), k = innerWidth <= 760 ? .45 : 1;
+        if(r.bottom > -vh && r.top < vh * 2) for(const f of figs){
+          const c = r.top + f.el.offsetTop + f.el.offsetHeight / 2;
+          f.el.style.transform = `translate3d(0,${((c - mid) * f.d * k).toFixed(1)}px,0)`;
+        }
+      }
+      if(bimg){
+        const r = banner.getBoundingClientRect();
+        if(r.bottom > -100 && r.top < vh + 100) bimg.style.transform = `translate3d(0,${((r.top + r.height / 2 - mid) * -.14).toFixed(1)}px,0)`;
+      }
+    }
+    const req = () => { if(!queued){ queued = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', req, {passive: true});
+    addEventListener('resize', () => { layout(); req(); });
+    moodRefresh = () => { collect(); layout(); frame(); };
+    frame();
+  })();
+
+
+  // ---------- theme: Light, Dark or System (System follows the device). The choice is remembered on this device. ----------
+  (function(){
+    const KEY = 'tg.theme', root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const box = document.querySelector('.theme'), btn = box && box.querySelector('.theme-btn'), menu = box && box.querySelector('.theme-menu');
+    const saved = () => { try{ return localStorage.getItem(KEY) || 'light'; }catch(e){ return 'light'; } };
+    function apply(pref, keep){
+      if(!['light', 'dark', 'system'].includes(pref)) pref = 'light';
+      if(keep){ try{ localStorage.setItem(KEY, pref); }catch(e){} }
+      root.dataset.themePref = pref; root.dataset.theme = pref === 'dark' || (pref === 'system' && mq.matches) ? 'dark' : 'light';
+      if(menu) menu.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.set === pref)));
+      if(btn) btn.setAttribute('aria-label', 'Colour theme: ' + pref);
+      dispatchEvent(new Event('tg-theme')); dispatchEvent(new Event('resize'));       // anything drawn on a canvas picks up the new colours
+    }
+    if(box){
+      const open = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+      btn.addEventListener('click', () => open(menu.hidden));
+      menu.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if(!b) return; apply(b.dataset.set, true); open(false); btn.focus(); });
+      document.addEventListener('click', e => { if(!box.contains(e.target)) open(false); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden){ open(false); btn.focus(); } });
+    }
+    mq.addEventListener('change', () => { if(saved() === 'system') apply('system'); });
+    apply(saved());
+  })();
+
+  // ---------- reveals (rows + general) ----------
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }),{threshold:.12, rootMargin:'0px 0px -5% 0px'});
+  window.__io = io;
+  document.querySelectorAll('.rv, .row').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+  // ---------- content: load what the Studio published (or the placeholders) and build the page from it ----------
+  function applyContent(c){
+    c = c || {};
+    AB.reset();
+    renderRows('beats', Array.isArray(c.beats) ? c.beats : DEFAULTS.beats);
+    renderRows('mixes', Array.isArray(c.mixes) ? c.mixes : DEFAULTS.mixes);
+    renderArt(c.artworks); renderMood(c.moodboard);
+  }
+  // ?preview shows the Studio's unpublished changes from this computer: files it is holding are referenced as "idb:<id>"
+  async function loadPreview(){
+    const c = JSON.parse(localStorage.getItem('tg.studio.preview') || 'null'); if(!c) return null;
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('tg-studio', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const get = id => new Promise((ok, no) => { const r = db.transaction('files').objectStore('files').get(id); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const fix = async (o, k) => { if(typeof o[k] === 'string' && o[k].startsWith('idb:')){ const f = await get(o[k].slice(4)); o[k] = f ? URL.createObjectURL(f.blob || f) : ''; } };
+    for(const b of c.beats || []){ await fix(b, 'audio'); await fix(b, 'art'); }
+    for(const m of c.mixes || []){ await fix(m, 'before'); await fix(m, 'after'); await fix(m, 'art'); }
+    for(const a of c.artworks || []) await fix(a, 'src');
+    for(const p of c.moodboard || []) await fix(p, 'src');
+    return c;
+  }
+  (async () => {
+    let c = null;
+    const preview = new URLSearchParams(location.search).has('preview');
+    try{
+      if(preview){
+        c = await loadPreview();
+        if(c) document.body.insertAdjacentHTML('beforeend', '<div class="preview-bar" role="status">Preview. These changes are only on this computer until you publish. <a href="studio.html">Back to the Studio</a></div>');
+      }
+      if(!c && location.protocol !== 'file:'){
+        const r = await Promise.race([fetch('content/site.json?v=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}), new Promise(ok => setTimeout(ok, 2500))]);   // ?v changes every minute, so a host's own cache cannot hold a published change back for long
+        if(r && r.ok) c = await r.json();
+      }
+    }catch(e){}
+    applyContent(c || DEFAULTS);
+  })();
+
+  /*LAB*/
+  // ---------- HERO LAB (review only; build.py strips this from the live pages) ----------
+  (function(){
+    const OPTS = ['record', 'film', 'frame', 'seq', 'still', 'print', 'pfilm'];
+    const lab = document.querySelector('.lab');
+    if(!lab) return;
+    const LOCK = window.TG_HERO || null;               // set by a launch build: {hero, type, tint}. The switcher is then hidden and links cannot change the hero
+    if(LOCK) document.body.classList.add('hero-locked');
+    let q = LOCK ? LOCK.hero : new URLSearchParams(location.search).get('hero');
+    if(q === 'signal') q = 'seq';                      // links sent before the sequencer replaced the signal
+    const hero = document.querySelector('.hero');
+    const rnd = (a, b) => a + Math.random()*(b - a);
+    const hex = v => { v = v.trim().replace('#', ''); if(v.length === 3) v = [...v].map(c => c + c).join(''); const n = parseInt(v, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    let INK, ALT;                                          // the ink colour and its opposite (for the odd scratch); they swap with the theme
+    const tones = () => { INK = hex(getComputedStyle(document.documentElement).getPropertyValue('--ink')); ALT = (INK[0] + INK[1] + INK[2])/3 > 128 ? [0, 0, 0] : [255, 255, 255]; };
+    tones(); addEventListener('tg-theme', tones);
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+
+    // ---------- film engine: a 24 fps loop that draws dust, hairs, scratches and cue marks
+    //            onto a canvas, and drives the lamp flicker and the gate weave ----------
+    function Film(layer, o){
+      const cv = layer.querySelector('.fx-canvas'), ctx = cv.getContext('2d');
+      const dim = layer.querySelector('.fx-dim'), flash = layer.querySelector('.fx-flash');
+      const S = o.strength, scratches = [], hairs = [];
+      let w = 1, h = 1, raf = 0, last = 0, running = false;
+      let wx = 0, wy = 0, ph = [0, 0, 0, 0], jump = 0, intro = 0, nextJump = 0, nextHair = 0, nextCue = 0, cueN = 0, gateHair = null, cue = null;
+      function size(){
+        const r = layer.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+        w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+        cv.width = Math.round(w*d); cv.height = Math.round(h*d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      }
+      const ro = new ResizeObserver(size);
+      function speck(x, y, r, jit, c, a){
+        const n = 9 + (Math.random()*5 | 0);
+        ctx.fillStyle = rgba(c, a); ctx.beginPath();
+        for(let i = 0; i < n; i++){ const t = i/n*Math.PI*2, rr = r*rnd(1 - jit, 1 + jit*.4); ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(t)*rr, y + Math.sin(t)*rr); }
+        ctx.closePath(); ctx.fill();
+      }
+      function hairPath(x, y, len, ang, bend){
+        const pts = [[x, y]], n = 4 + (Math.random()*3 | 0);
+        for(let i = 0; i < n; i++){ ang += rnd(-bend, bend); const p = pts[pts.length - 1]; pts.push([p[0] + Math.cos(ang)*len/n, p[1] + Math.sin(ang)*len/n]); }
+        return pts;
+      }
+      function stroke(pts, c, a, lw, wig){
+        ctx.strokeStyle = rgba(c, a); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for(let i = 1; i < pts.length - 1; i++){
+          const ox = wig ? Math.sin(wig + i*1.7)*1.6 : 0, oy = wig ? Math.cos(wig*1.3 + i)*1.6 : 0;
+          ctx.quadraticCurveTo(pts[i][0] + ox, pts[i][1] + oy, (pts[i][0] + pts[i + 1][0])/2, (pts[i][1] + pts[i + 1][1])/2);
+        }
+        const e = pts[pts.length - 1]; ctx.lineTo(e[0], e[1]); ctx.stroke();
+      }
+      function frame(t){
+        if(layer.getBoundingClientRect().bottom < 0) return;         // scrolled past the hero: nothing to draw
+        ctx.clearRect(0, 0, w, h);
+        // lamp: a slow breath under a fast, uneven flicker, with the odd dip or flare
+        const breath = (Math.sin(t/1900)*Math.sin(t/530) + 1)/2;
+        let d = Math.random()*.045*S + breath*.035*S, f = 0;
+        if(Math.random() < .025*S) d += rnd(.04, .1);
+        if(Math.random() < .05*S) f = rnd(.03, .08);
+        if(intro){ d = Math.max(d, rnd(.1, .45)*intro/8); intro--; }
+        // gate weave in whole pixels (keeps the type crisp). The projector sways slowly, with the odd
+        // frame sitting a pixel off; the film frame keeps its looser frame-to-frame jitter.
+        if(o.sway){
+          wx = o.sway*(Math.sin(t/520 + ph[0])*.65 + Math.sin(t/240 + ph[1])*.35);
+          wy = o.sway*1.25*(Math.sin(t/640 + ph[2])*.65 + Math.sin(t/290 + ph[3])*.35);
+          if(Math.random() < .015) wy += Math.random() < .5 ? 1 : -1;
+        } else { wx = (wx + rnd(-1, 1)*S)*.55; wy = (wy + rnd(-1.4, 1.4)*S)*.55; }
+        // and a splice jump every so often
+        let jy = 0;
+        if(t > nextJump){ jump = 3; nextJump = t + rnd(o.jumpEvery[0], o.jumpEvery[1]); }
+        if(jump){ jy = o.jumps[jump]*S; if(jump === 3) f = Math.max(f, .12*S); jump--; }
+        o.weave(Math.round(wx), Math.round(wy + jy));
+        dim.style.opacity = Math.min(.5, d*(o.dimGain || 1)).toFixed(3); flash.style.opacity = (f*(o.flashGain == null ? 1 : o.flashGain)).toFixed(3);
+        // dust: specks that live for a single frame
+        if(Math.random() < .6*S){
+          const n = 1 + (Math.random()*3*S | 0);
+          for(let i = 0; i < n; i++) speck(rnd(0, w), rnd(0, h), .8 + Math.random()*Math.random()*4.6, .45, Math.random() < .85 ? INK : ALT, rnd(.3, .85));
+        }
+        // loose hairs: gone after two or three frames
+        if(Math.random() < .03*S) hairs.push({ttl: 1 + (Math.random()*3 | 0), pts: hairPath(rnd(0, w), rnd(0, h), rnd(30, 120), rnd(0, 6.3), 1.5), a: rnd(.35, .7), lw: rnd(.7, 1.3)});
+        for(let i = hairs.length - 1; i >= 0; i--){ const x = hairs[i]; stroke(x.pts, INK, x.a, x.lw); if(--x.ttl <= 0) hairs.splice(i, 1); }
+        // scratches: vertical lines that run for a while, drifting and flickering
+        if(scratches.length < 1 + 2*S && Math.random() < .035*S){
+          const full = Math.random() < .6;
+          scratches.push({x: rnd(0, w), ttl: 8 + (Math.random()*80 | 0), a: rnd(.12, .36), lw: Math.random() < .75 ? 1 : 1.8, dx: rnd(-.5, .5), y0: full ? 0 : rnd(0, h*.5), y1: full ? h : rnd(h*.5, h), c: Math.random() < .7 ? INK : ALT, ph: rnd(0, 9)});
+        }
+        for(let i = scratches.length - 1; i >= 0; i--){
+          const s = scratches[i]; s.x += s.dx + rnd(-.6, .6);
+          ctx.strokeStyle = rgba(s.c, s.a*rnd(.5, 1)); ctx.lineWidth = s.lw; ctx.beginPath();
+          for(let y = s.y0; ; y += 36){ const yy = Math.min(y, s.y1), xx = s.x + Math.sin(yy*.013 + s.ph)*1.3; y === s.y0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); if(yy >= s.y1) break; }
+          ctx.stroke(); if(--s.ttl <= 0) scratches.splice(i, 1);
+        }
+        // a hair caught in the gate: hangs in from an edge for a few seconds, trembling
+        if(!gateHair && t > nextHair){
+          const e = Math.random();
+          const [x, y, ang] = e < .5 ? [rnd(w*.15, w*.85), h + 4, -Math.PI/2] : e < .75 ? [-4, rnd(h*.3, h*.85), 0] : [w + 4, rnd(h*.3, h*.85), Math.PI];
+          gateHair = {pts: hairPath(x, y, rnd(50, 130), ang, 1.1), until: t + rnd(2500, 6000), lw: rnd(1.1, 1.8)};
+          nextHair = t + rnd(14000, 30000);
+        }
+        if(gateHair){ if(t > gateHair.until) gateHair = null; else stroke(gateHair.pts, INK, .78, gateHair.lw, t/90); }
+        // cue marks: a dot top right, its twin about 7 s later, roughly twice a minute
+        if(o.cue){
+          if(!cue && t > nextCue){ cue = {until: t + 170, x: w - Math.max(48, w*.075), y: Math.max(120, h*.18), r: Math.max(8, Math.min(17, w*.011))}; nextCue = t + (cueN++ % 2 ? rnd(22000, 34000) : 7200); }
+          if(cue){ if(t > cue.until) cue = null; else speck(cue.x, cue.y, cue.r, .08, INK, .7); }
+        }
+      }
+      function loop(t){ if(!running) return; raf = requestAnimationFrame(loop); if(t - last < 41) return; last = t; frame(t); }
+      return {
+        start(){
+          if(running) return; running = true; size(); ro.observe(layer);
+          const n = performance.now(); nextJump = n + rnd(o.jumpEvery[0]*.45, o.jumpEvery[1]*.4); ph = ph.map(() => rnd(0, 6.3)); nextHair = n + rnd(2500, 6000); nextCue = n + rnd(5000, 10000);
+          intro = o.intro || 0; raf = requestAnimationFrame(loop);
+        },
+        stop(){
+          running = false; cancelAnimationFrame(raf); ro.disconnect(); ctx.clearRect(0, 0, w, h);
+          dim.style.opacity = 0; flash.style.opacity = 0; o.weave(0, 0); scratches.length = 0; hairs.length = 0; gateHair = cue = null;
+        }
+      };
+    }
+
+    // ---------- film frame: cut to the next still every 3.2 s with a one-frame splice ----------
+    const gate = document.querySelector('.gate'), stills = [...gate.querySelectorAll('.still')];
+    let reelT = 0, si = 0;
+    function startReel(){
+      if(reelT) return;
+      reelT = setInterval(() => {
+        gate.classList.add('cut');
+        setTimeout(() => { stills[si].classList.remove('on'); si = (si + 1) % stills.length; stills[si].classList.add('on'); gate.classList.remove('cut'); }, 70);
+      }, 3200);
+    }
+    function stopReel(){ clearInterval(reelT); reelT = 0; }
+
+    // ---------- sequencer: four bars of boom bap at 90 BPM with MPC-style swing ----------
+    function Sequencer(root){
+      const grid = root.querySelector('.seq-grid');
+      const ROWS = [['Kick', 1], ['Snare', 1], ['Hats', 0], ['Chops', 0]];     // [label, hits flash red]
+      const BARS = [                                                        // one digit per step: velocity, 0 = off
+        ['9000000700900000', '0000900300009000', '8050805080508050', '0070000006000000'],
+        ['9000000706900000', '0000900000009030', '8050805080508055', '0070000000000700'],
+        ['9000000700900000', '0000900300009000', '8050805080508050', '0070000006000060'],
+        ['9000000700900000', '0000900300009366', '8050805080508000', '0070000006000000']
+      ];
+      const four = cell => ('<span class="seq-grp">' + cell.repeat(4) + '</span>').repeat(4);
+      grid.innerHTML = '<span class="seq-lbl">90 BPM</span><div class="seq-leds">' + four('<i></i>') + '</div>' +
+        ROWS.map(([n, acc]) => `<span class="seq-lbl">${n}</span><div class="seq-row${acc ? ' acc' : ''}">` + four('<i><b></b></i>') + '</div>').join('');
+      const leds = [...grid.querySelectorAll('.seq-leds i')];
+      const cells = [...grid.querySelectorAll('.seq-row')].map(r => [...r.querySelectorAll('i')]);
+      const SIXT = 60000/90/4, SWING = .57;
+      let bar = 0, step = 0, prev = -1, next = 0, timer = 0, running = false;
+      function load(b){ BARS[b].forEach((s, r) => [...s].forEach((d, i) => { const c = cells[r][i]; c.classList.toggle('on', +d > 0); c.style.setProperty('--v', (.3 + d/9*.5).toFixed(2)); })); }
+      function clearCur(){ if(prev < 0) return; leds[prev].classList.remove('cur'); cells.forEach(r => r[prev].classList.remove('cur')); }
+      function tick(){
+        if(!running) return;
+        if(step === 0) load(bar);
+        clearCur(); leds[step].classList.add('cur');
+        cells.forEach(r => { const c = r[step]; c.classList.add('cur'); if(c.classList.contains('on')){ c.classList.add('hit'); setTimeout(() => c.classList.remove('hit'), 90); } });
+        prev = step;
+        next += (step % 2 ? 2*(1 - SWING) : 2*SWING)*SIXT;
+        step = (step + 1) % 16; if(!step) bar = (bar + 1) % BARS.length;
+        const now = performance.now(); if(next < now - 400) next = now;       // came back from a background tab
+        timer = setTimeout(tick, Math.max(0, next - now));
+      }
+      load(0);
+      return {
+        start(){ if(running) return; running = true; bar = 0; step = 0; prev = -1; next = performance.now(); tick(); },
+        stop(){ running = false; clearTimeout(timer); clearCur(); prev = -1; load(0); }
+      };
+    }
+
+    const reelEl = document.querySelector('.reel');
+    const proj = Film(document.querySelector('.fx'), {strength: 1, cue: true, intro: 8, dimGain: parseFloat(getComputedStyle(hero).getPropertyValue('--dim-gain')) || 1, sway: .8, jumps: [0, 1, 3, 6], jumpEvery: [14000, 28000],
+      weave: (x, y) => { hero.style.setProperty('--wx', x + 'px'); hero.style.setProperty('--wy', y + 'px'); }});
+    // the same projector for Print + projector, with a flash too weak to grey the type
+    const proj2 = Film(document.querySelector('.fx'), {strength: .9, cue: true, intro: 8, dimGain: 1.1, flashGain: .3, sway: .8, jumps: [0, 1, 3, 6], jumpEvery: [14000, 28000],
+      weave: (x, y) => { hero.style.setProperty('--wx', x + 'px'); hero.style.setProperty('--wy', y + 'px'); }});
+    const film = Film(document.querySelector('.frame'), {strength: .6, cue: false, intro: 0, sway: 0, jumps: [0, 2, 5, 11], jumpEvery: [9000, 20000],
+      weave: (x, y) => { reelEl.style.translate = x + 'px ' + y + 'px'; }});
+    const seq = Sequencer(document.querySelector('.seq'));
+
+    // printed wordmark (light Projector and Still print): swap the logo for one of the masked print versions
+    const TYPES = ['clean', 'letterpress', 'screenprint', 'faded', 'film'];
+    const wmImg = document.querySelector('.hero-wm img'), wmClean = wmImg.getAttribute('src');
+    const typeBar = document.querySelector('.lab-type');
+    const printSrc = {}; typeBar.querySelectorAll('.wm-prints img').forEach(i => { printSrc[i.dataset.type] = i.getAttribute('src'); });
+    const inkSrc = {}; typeBar.querySelectorAll('.ink-tiles img').forEach(i => { inkSrc[i.dataset.ink] = i.getAttribute('src'); });
+    const canPrint = getComputedStyle(hero).getPropertyValue('--wm-print').trim() === 'on';
+    let wmType = LOCK ? LOCK.type : new URLSearchParams(location.search).get('type'); if(!TYPES.includes(wmType)) wmType = 'letterpress';
+    // projector tint (light only): how far the hero sits below the page's cream. Each step sets the sepia lamp, the vignette
+    // and the darkening grain together, because all three darken the picture. Deep is the first sepia David saw.
+    const TINTS = {light: [.04, .14, .07, .08], medium: [.11, .24, .12, .14], deep: [.22, .36, .18, .2]};   // [tint, wide vignette, tight vignette, grain]
+    const PFILM = [.03, .11, .05, .07];                    // Print + projector: lighter than "light", so the paper stays close to the page and the type stays black
+    const tintBar = typeBar.querySelector('.lab-tint');
+    let tint = LOCK ? LOCK.tint : new URLSearchParams(location.search).get('tint'); if(!TINTS[tint]) tint = 'medium';
+    function applyType(){
+      const on = canPrint && (cur === 'film' || cur === 'print' || cur === 'pfilm');
+      typeBar.classList.toggle('on', on);
+      const src = (on && printSrc[wmType]) ? printSrc[wmType] : wmClean;
+      if(wmImg.getAttribute('src') !== src) wmImg.setAttribute('src', src);
+      typeBar.querySelectorAll('button[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === wmType)));
+      // Still print: the red block, the role line and the button are printed in the same ink as the wordmark
+      hero.style.setProperty('--ink-mask', (on && (cur === 'print' || cur === 'pfilm') && inkSrc[wmType]) ? `url("${inkSrc[wmType]}")` : 'none');
+      const tinted = on && cur === 'film';
+      tintBar.classList.toggle('on', tinted);
+      const lamp = tinted ? TINTS[tint] : (on && cur === 'pfilm') ? PFILM : null;
+      if(lamp){
+        const [t, v1, v2, g] = lamp;
+        hero.style.setProperty('--tint-op', t); hero.style.setProperty('--grain-op', g);
+        hero.style.setProperty('--vig', `inset 0 0 170px rgba(22,20,15,${v1}),inset 0 0 44px rgba(22,20,15,${v2})`);
+      } else { ['--tint-op', '--grain-op', '--vig'].forEach(p => hero.style.removeProperty(p)); }
+      tintBar.querySelectorAll('button[data-tint]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tint === tint)));
+      history.replaceState(null, '', location.pathname + '?hero=' + cur + (on ? '&type=' + wmType : '') + (tinted ? '&tint=' + tint : ''));
+    }
+    typeBar.addEventListener('click', e => {
+      const b = e.target.closest('button[data-type]'), t = e.target.closest('button[data-tint]');
+      if(b){ wmType = b.dataset.type; applyType(); }
+      if(t){ tint = t.dataset.tint; applyType(); }
+    });
+    const labH = () => document.documentElement.style.setProperty('--lab-h', lab.offsetHeight + 'px');   // phones: the Type pill rides above the (wrapped) main pill
+    labH(); addEventListener('resize', labH);
+
+    let cur = null;
+    function set(o){
+      if(o === 'print' && !canPrint) o = 'still';        // the dark site has no printed type: fall back to the plain still
+      if(o === cur) return;
+      proj.stop(); proj2.stop(); film.stop(); stopReel(); seq.stop();
+      cur = o; document.body.dataset.hero = o;
+      lab.querySelectorAll('button[data-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.opt === o)));
+      const alt = lab.querySelector('.lab-alt'); if(alt) alt.href = alt.dataset.alt + '?hero=' + o;
+      applyType();
+      if(reduced) return;
+      if(o === 'film') proj.start();
+      if(o === 'pfilm') proj2.start();
+      if(o === 'frame'){ film.start(); startReel(); }
+      if(o === 'seq') seq.start();
+    }
+    lab.addEventListener('click', e => { const b = e.target.closest('button[data-opt]'); if(b) set(b.dataset.opt); });
+    set(OPTS.includes(q) ? q : 'film');
+  })();
+  /*/LAB*/
+</script>

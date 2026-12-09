@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thankgod.studio/sitemap.xml

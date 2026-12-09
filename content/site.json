@@ -1,0 +1,206 @@
+{
+ "beats": [
+  {
+   "id": "b1",
+   "title": "Gratitude",
+   "genre": "Trap",
+   "bpm": 92
+  },
+  {
+   "id": "b2",
+   "title": "Golden",
+   "genre": "R&B",
+   "bpm": 84
+  },
+  {
+   "id": "b3",
+   "title": "Corner Store",
+   "genre": "Boom Bap",
+   "bpm": 90
+  },
+  {
+   "id": "b4",
+   "title": "First Fruits",
+   "genre": "Soul",
+   "bpm": 88
+  }
+ ],
+ "mixes": [
+  {
+   "id": "m1",
+   "title": "Homecoming",
+   "genre": "Pop",
+   "artist": "J. Rivers",
+   "credit": "mix",
+   "year": 2026,
+   "demo": 0
+  },
+  {
+   "id": "m2",
+   "title": "Sunday Drive",
+   "genre": "R&B",
+   "artist": "Mercy Lane",
+   "credit": "mix & production",
+   "year": 2026,
+   "demo": 1
+  },
+  {
+   "id": "m3",
+   "title": "Better Days",
+   "genre": "Indie Rock",
+   "artist": "K. Whitfield",
+   "credit": "mix",
+   "year": 2025,
+   "demo": 2
+  },
+  {
+   "id": "m4",
+   "title": "Overflow — Live",
+   "genre": "Worship",
+   "artist": "The Assembly",
+   "credit": "mix",
+   "year": 2025,
+   "demo": 3
+  }
+ ],
+ "details": {
+  "email": "hello@thankgod.studio",
+  "instagram": "",
+  "youtube": "",
+  "spotify": "",
+  "soundcloud": ""
+ },
+ "artworks": [
+  {
+   "id": "a1",
+   "src": "assets/art-01.jpg"
+  },
+  {
+   "id": "a2",
+   "src": "assets/art-02.jpg"
+  },
+  {
+   "id": "a3",
+   "src": "assets/art-03.jpg"
+  },
+  {
+   "id": "a4",
+   "src": "assets/art-04.jpg"
+  },
+  {
+   "id": "a5",
+   "src": "assets/art-05.jpg"
+  },
+  {
+   "id": "a6",
+   "src": "assets/art-06.jpg"
+  },
+  {
+   "id": "a7",
+   "src": "assets/art-07.jpg"
+  },
+  {
+   "id": "a8",
+   "src": "assets/art-08.jpg"
+  },
+  {
+   "id": "a9",
+   "src": "assets/art-09.jpg"
+  },
+  {
+   "id": "a10",
+   "src": "assets/art-10.jpg"
+  },
+  {
+   "id": "a11",
+   "src": "assets/art-11.jpg"
+  }
+ ],
+ "moodboard": [
+  {
+   "id": "p2",
+   "src": "assets/mood-room-warm.jpg",
+   "w": 1150,
+   "h": 862,
+   "tint": false
+  },
+  {
+   "id": "p3",
+   "src": "assets/mood-mixer.jpg",
+   "w": 720,
+   "h": 720,
+   "tint": false
+  },
+  {
+   "id": "p4",
+   "src": "assets/mood-tapes.jpg",
+   "w": 736,
+   "h": 920,
+   "tint": false
+  },
+  {
+   "id": "p5",
+   "src": "assets/tile-gear2.jpg",
+   "w": 800,
+   "h": 800,
+   "tint": true
+  },
+  {
+   "id": "p7",
+   "src": "assets/mood-lamp.jpg",
+   "w": 720,
+   "h": 900,
+   "tint": false
+  },
+  {
+   "id": "p8",
+   "src": "assets/mood-room-night.jpg",
+   "w": 1150,
+   "h": 862,
+   "tint": false
+  },
+  {
+   "id": "p9",
+   "src": "assets/mood-amber.jpg",
+   "w": 720,
+   "h": 900,
+   "tint": false
+  },
+  {
+   "id": "p11",
+   "src": "assets/mood-pads.jpg",
+   "w": 1000,
+   "h": 574,
+   "tint": false
+  },
+  {
+   "id": "p12",
+   "src": "assets/mood-records.jpg",
+   "w": 736,
+   "h": 750,
+   "tint": false
+  },
+  {
+   "id": "p13",
+   "src": "assets/mood-rack.jpg",
+   "w": 1000,
+   "h": 571,
+   "tint": false
+  },
+  {
+   "id": "p14",
+   "src": "assets/mood-speakers.jpg",
+   "w": 640,
+   "h": 960,
+   "tint": false
+  },
+  {
+   "id": "p15",
+   "src": "assets/tile-gear1.jpg",
+   "w": 800,
+   "h": 800,
+   "tint": true
+  }
+ ],
+ "rev": "seed"
+}
