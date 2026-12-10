@@ -18,6 +18,61 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var r=document.documentElement,p='light';try{p=localStorage.getItem('tg.theme')||'light'}catch(e){}r.dataset.themePref=p;r.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p})()</script>
+<!--HOLD-->
+<style>
+  /* Maintenance mode (see the script below): blank for the moment the site's content file takes, then the page or the holding page */
+  html.tg-wait{background:var(--bone)}
+  html.tg-wait body{visibility:hidden}
+  html.tg-hold body > :not(#tg-hold){display:none !important}
+  #tg-hold{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 84px;text-align:center;background:var(--bone);color:var(--ink);font-family:var(--body)}
+  #tg-hold img{width:60px;height:auto}
+  #tg-hold .tg-h{margin-top:28px;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.96;letter-spacing:.005em;font-size:clamp(3.2rem,12vw,6.5rem)}
+  #tg-hold .tg-h i{font-style:normal;color:var(--red)}
+  #tg-hold .tg-s{margin-top:18px;max-width:26rem;color:var(--ink-soft);font-weight:500;font-size:1.05rem;line-height:1.6;text-wrap:balance}
+  #tg-hold .tg-a{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.78rem;font-weight:500;color:var(--gray);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;transition:color .15s}
+  #tg-hold .tg-a:hover,#tg-hold .tg-a:focus-visible{color:var(--ink)}
+  #tg-note{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:10px 16px;background:var(--red);color:#fff;font-family:var(--body);font-weight:600;font-size:.95rem;line-height:1.4;text-align:center}
+  #tg-note a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+<script>
+/* MAINTENANCE MODE. In the Studio, Settings > Maintenance mode sets "maintenance": true in content/site.json. This runs
+   before anything is drawn: it asks for that file at once (the page's own script reuses the answer, window.TG_CONTENT),
+   keeps the page blank for the moment that takes, and then shows either the page or a holding page over it. The browser
+   that is signed in to the Studio (it leaves the mark tg.owner) still gets the site, with a note saying why. This is a
+   curtain, not a lock: the files behind it stay reachable for anyone who goes looking. With JavaScript off, or when the
+   file has not arrived within 2.5 seconds, the site shows. The block is the same in the main page and the contact page
+   (build.py checks). */
+(function(){
+  var d = document.documentElement, q = location.search, owner = false, preview = false, up = false;
+  try{ owner = !!localStorage.getItem('tg.owner'); preview = /[?&]preview\b/.test(q) && !!localStorage.getItem('tg.studio.preview'); }catch(e){}
+  if(location.protocol === 'file:' || !window.fetch || !window.Promise){ window.TG_CONTENT = window.Promise ? Promise.resolve(null) : null; return; }
+  // ?v changes every minute, so a host's own cache cannot hold a published change back for long
+  var ask = function(){ return fetch('content/site.json?v=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+  var first = ask();
+  window.TG_CONTENT = Promise.race([first, new Promise(function(ok){ setTimeout(function(){ ok(null); }, 2500); })]);
+  if(preview) return;                                                    // a preview opened from the Studio always shows
+  var HOLD = '<div id="tg-hold" role="status"><img class="only-light" src="assets/emblem-black.png" alt="ThankGOD"><img class="only-dark" src="assets/emblem-white.png" alt="ThankGOD">'
+    + '<p class="tg-h">Back soon<i>.</i></p><p class="tg-s">The site is getting a few updates. It will be back shortly.</p>'
+    + '<a class="tg-a" href="admin.html" rel="nofollow">Admin login</a></div>';
+  var NOTE = '<div id="tg-note" role="status">Maintenance mode is on. Visitors see a holding page; you see the site because this browser is signed in to the Studio. '
+    + '<a href="?holding">See the holding page</a><a href="admin.html">Back to the Studio</a></div>';
+  var show = function(){ d.classList.remove('tg-wait'); };
+  var body = function(fn){ if(document.body) fn(); else document.addEventListener('DOMContentLoaded', fn); };
+  function hold(){
+    if(up) return; up = true;
+    if(owner && !/[?&]holding\b/.test(q)){ show(); body(function(){ document.body.insertAdjacentHTML('beforeend', NOTE); }); return; }
+    d.classList.add('tg-hold'); window.requestAnimationFrame = function(){ return 0; };   // whatever animates behind the holding page stops
+    body(function(){
+      document.body.insertAdjacentHTML('beforeend', HOLD); show();
+      setInterval(function(){ ask().then(function(c){ if(c && !c.maintenance) location.reload(); }); }, 60000);   // open again? then so is this tab
+    });
+  }
+  d.classList.add('tg-wait');
+  window.TG_CONTENT.then(function(c){ if(!(c && c.maintenance)) show(); });
+  first.then(function(c){ if(c && c.maintenance) hold(); });
+})();
+</script>
+<!--/HOLD-->
 <link rel="canonical" href="https://thankgod.studio/">
 <meta name="description" content="ThankGOD is producer &amp; mix engineer David Taylor — soulful, timeless music brought into modern Hip-Hop and R&amp;B.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
@@ -1364,10 +1419,7 @@
         c = await loadPreview();
         if(c) document.body.insertAdjacentHTML('beforeend', '<div class="preview-bar" role="status">Preview. These changes are only on this computer until you publish. <a href="admin.html">Back to the Studio</a></div>');
       }
-      if(!c && location.protocol !== 'file:'){
-        const r = await Promise.race([fetch('content/site.json?v=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}), new Promise(ok => setTimeout(ok, 2500))]);   // ?v changes every minute, so a host's own cache cannot hold a published change back for long
-        if(r && r.ok) c = await r.json();
-      }
+      if(!c) c = await (window.TG_CONTENT || null);                 // asked for at the top of the page (see HOLD), so it is usually here already
     }catch(e){}
     applyContent(c || DEFAULTS);
   })();
