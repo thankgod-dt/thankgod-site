@@ -65,7 +65,7 @@
  ],
  "details": {
   "email": "hello@thankgod.studio",
-  "instagram": "instagram.com/mixedbyseb",
+  "instagram": "https://instagram.com/mixedbyseb",
   "youtube": "",
   "spotify": "",
   "soundcloud": ""
@@ -202,5 +202,5 @@
    "tint": true
   }
  ],
- "rev": "2026-12-10T00:15:05Z-k2dl"
+ "rev": "2026-12-10T00:16:14Z-sygw"
 }
