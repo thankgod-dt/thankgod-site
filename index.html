@@ -1580,7 +1580,7 @@
         hero.style.setProperty('--vig', `inset 0 0 170px rgba(22,20,15,${v1}),inset 0 0 44px rgba(22,20,15,${v2})`);
       } else { ['--tint-op', '--grain-op', '--vig'].forEach(p => hero.style.removeProperty(p)); }
       tintBar.querySelectorAll('button[data-tint]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tint === tint)));
-      history.replaceState(null, '', location.pathname + '?hero=' + cur + (on ? '&type=' + wmType : '') + (tinted ? '&tint=' + tint : ''));
+      if(!LOCK) history.replaceState(null, '', location.pathname + '?hero=' + cur + (on ? '&type=' + wmType : '') + (tinted ? '&tint=' + tint : ''));   // review tool only: a launched page keeps its clean address
     }
     typeBar.addEventListener('click', e => {
       const b = e.target.closest('button[data-type]'), t = e.target.closest('button[data-tint]');
