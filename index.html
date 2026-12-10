@@ -664,7 +664,6 @@
         <span class="note rv">Original production — find your lane by genre</span>
       </div>
       <div class="rows" id="beatRows"></div>
-      <p class="works-note rv" id="beatNote">Every row streams the real track on the finished site, linked out to Spotify, Apple Music and YouTube.</p>
     </div>
   </section>
 
@@ -676,7 +675,6 @@
         <span class="note rv">Records mixed at the ThankGOD desk — across genres</span>
       </div>
       <div class="rows" id="mixRows"></div>
-      <p class="works-note rv" id="mixNote">Hit play, then flip Before / After to hear the rough mix against the final.</p>
     </div>
   </section>
 
@@ -1176,17 +1174,6 @@
     // a section with nothing in it steps aside, and so does its link in the menu
     const sec = document.getElementById(kind); if(sec) sec.hidden = !list.length;
     document.querySelectorAll(`nav a.lnk[href="#${kind}"]`).forEach(a => { a.hidden = !list.length; });
-    const note = document.getElementById(ab ? 'mixNote' : 'beatNote');
-    if(note){
-      if(ab){
-        const nFlip = list.filter(flips).length, nDemo = list.filter(isDemo).length;
-        note.hidden = !nFlip;
-        note.textContent = (nFlip === list.length ? 'Hit play, then flip Before / After to hear the rough mix against the final.'
-            : 'Where a row has a Before / After switch, flip it while the track plays to hear the rough mix against the final.')
-          + (nDemo ? (nDemo === list.length ? ' For now each row plays a demo groove generated in the browser.' : ' For now the placeholder rows play a demo groove generated in the browser.') : '');
-      }
-      else note.hidden = list.some(w => w.audio);
-    }
   }
 
   // ---------- artwork strip ----------
