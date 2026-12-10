@@ -773,7 +773,7 @@
 </div>
 <!--/LAB-->
 
-<!-- Placeholder content. The real content is content/site.json, which the Studio (studio.html) writes; these show
+<!-- Placeholder content. The real content is content/site.json, which the Studio (admin.html) writes; these show
      until that file exists, and in local previews where it can't be fetched. build.py also seeds site.json from this. -->
 <script type="application/json" id="tg-defaults">
 {
@@ -1359,7 +1359,7 @@
     try{
       if(preview){
         c = await loadPreview();
-        if(c) document.body.insertAdjacentHTML('beforeend', '<div class="preview-bar" role="status">Preview. These changes are only on this computer until you publish. <a href="studio.html">Back to the Studio</a></div>');
+        if(c) document.body.insertAdjacentHTML('beforeend', '<div class="preview-bar" role="status">Preview. These changes are only on this computer until you publish. <a href="admin.html">Back to the Studio</a></div>');
       }
       if(!c && location.protocol !== 'file:'){
         const r = await Promise.race([fetch('content/site.json?v=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}), new Promise(ok => setTimeout(ok, 2500))]);   // ?v changes every minute, so a host's own cache cannot hold a published change back for long
