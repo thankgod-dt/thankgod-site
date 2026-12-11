@@ -1,0 +1,23 @@
+{
+ "v": 1,
+ "rev": "r22raca4u308",
+ "page": "QRSdj3ahMSxADXgVZIHzqpycOEnLdGC64EKx7pMHt9Q=",
+ "check": "Xh2pPEuY5oV5hwMIBu8X8vyGvTwrTODSbJU2e5qh6wk=",
+ "locks": [
+  {
+   "kind": "password",
+   "salt": "YYR/8KXsH+w5JP54uKnuhw==",
+   "rounds": 310000,
+   "iv": "FpmGTLUl9OUeGVaf",
+   "data": "NrJNM1riqmTaDJ96pXP68WYGHqYiCyGqgrIyLrhBxzcdEuOcUjXHcpsiXVlpzFgPxs6kzfnB06ifzgQMogsaAWKZPOlQzddhflFt3waMnA4="
+  },
+  {
+   "kind": "recovery",
+   "made": "2026-12-11",
+   "salt": "zSASTe8VVgWsGPOmm52VmA==",
+   "rounds": 310000,
+   "iv": "U770WGKhBsyY8E0w",
+   "data": "3ZRieCtJDKq5dbMeD3yWTKZyapVszkkDmi4vvKdbnlwZ0E7hZVvNDPrWbd2xVU7fmGFsFk0R3bl4YmE7O5+va9OnDvH/P7Rv7RXH453F1LA="
+  }
+ ]
+}
